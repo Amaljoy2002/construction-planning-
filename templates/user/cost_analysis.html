@@ -1,0 +1,263 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Cost Analysis | ConstX{% endblock %}
+{% block body_class %}dashboard-page bg-light{% endblock %}
+
+{% block content %}
+<section class="tmp-dashboard-area pt--60 pb--80">
+    <div class="container">
+        
+        <!-- Navigation Header -->
+        <div class="d-flex align-items-center mb-4">
+            <a href="{% url 'my_requirements' %}" class="btn btn-icon btn-white border shadow-sm rounded-circle me-3 text-muted">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <div>
+                <h5 class="fw-bold text-dark mb-0">Project Analysis</h5>
+                <p class="text-muted mb-0 small">{{ req.location }} • {{ req.plot_size }}</p>
+            </div>
+        </div>
+
+        <!-- Hero Section: AI Price Range -->
+        <div class="card border-0 shadow-lg rounded-4 mb-5 overflow-hidden position-relative hero-card mx-auto" style="max-width: 800px;">
+            <!-- Background Decoration -->
+            <div class="position-absolute top-0 start-0 w-100 h-100 bg-gradient-premium opacity-100"></div>
+            <div class="position-absolute top-50 end-0 translate-middle-y p-4" style="opacity: 0.05; pointer-events: none;">
+                <i class="fas fa-brain fa-10x text-white"></i>
+            </div>
+            
+            <div class="card-body p-4 position-relative text-center text-white">
+                <div class="d-inline-block px-3 py-1 rounded-pill mb-3 border border-white border-opacity-25 backdrop-blur" style="background: rgba(255, 255, 255, 0.1);">
+                    <small class="fw-bold text-uppercase fs-xs letter-spacing-1 text-white"><i class="fas fa-bolt text-warning me-2"></i>AI Estimated Price Range</small>
+                </div>
+                
+                <h1 class="display-5 fw-black mb-2 text-white">
+                    ₹{{ min_estimate|floatformat:0 }} – ₹{{ max_estimate|floatformat:0 }}
+                </h1>
+                <p class="fs-5 text-white-50 fw-light">Based on AI + room configuration analysis</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            
+            <!-- Left Column: Chat & Communication -->
+            <div class="col-lg-7">
+                {% if req.status == 'APPROVED' and req.assigned_contractor %}
+                <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
+                    <div class="card-header bg-white border-bottom py-3 px-4 d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                            <div class="avatar-sm rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold me-3">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold text-dark mb-0">Chat with Contractor</h6>
+                                <p class="text-muted small mb-0 fs-xs">
+                                    {{ req.assigned_contractor.contractor_profile.company_name|default:req.assigned_contractor.username }}
+                                    <span class="mx-1">•</span> <span class="text-success">Online</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body bg-light p-3 overflow-auto d-flex flex-column" id="chat-container" style="height: 400px; max-height: 400px;">
+                        <div class="text-center mb-4 opacity-50 mt-2">
+                            <span class="badge bg-secondary bg-opacity-25 text-secondary rounded-pill px-3 py-1 fw-bold fs-xs">Project Started {{ req.updated_at|date:"M d, Y" }}</span>
+                        </div>
+
+                        {% for message in messages %}
+                            <div class="d-flex mb-3 align-items-end {% if message.sender == request.user %}justify-content-end{% else %}justify-content-start{% endif %}">
+                                {% if message.sender != request.user %}
+                                    <div class="avatar-xs rounded-circle bg-white shadow-sm border me-2 d-flex align-items-center justify-content-center fw-bold text-primary fs-xs shrink-0">
+                                        {{ message.sender.username|slice:":1"|upper }}
+                                    </div>
+                                {% endif %}
+                                
+                                <div class="message-bubble px-3 py-2 shadow-sm {% if message.sender == request.user %}bg-primary text-white rounded-message-user{% else %}bg-white text-dark border rounded-message-other{% endif %}" style="max-width: 80%;">
+                                    <p class="mb-1" style="font-size: 0.9rem; word-wrap: break-word;">{{ message.content }}</p>
+                                    <div class="text-end" style="font-size: 0.6rem; opacity: 0.7;">
+                                        {{ message.timestamp|date:"g:i A" }}
+                                    </div>
+                                </div>
+                            </div>
+                        {% empty %}
+                            <div class="text-center my-auto opacity-50 text-muted">
+                                <i class="fas fa-comments fa-3x mb-3 text-primary opacity-25"></i>
+                                <p class="small fw-bold">No messages yet.<br>Start the conversation!</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="card-footer bg-white border-top p-3">
+                        <form method="post" action="{% url 'project_chat' req.id %}" class="d-flex align-items-center">
+                            {% csrf_token %}
+                            <button type="button" class="btn btn-light text-muted rounded-circle shadow-none me-2 btn-sm">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                            <input type="text" name="message" class="form-control border-0 bg-light rounded-pill px-4 py-2 shadow-none me-2 fs-sm" placeholder="Type a message..." required autocomplete="off">
+                            <input type="hidden" name="next" value="cost_analysis">
+                            <button type="submit" class="btn btn-primary rounded-circle shadow-sm btn-icon btn-sm">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                {% else %}
+                <!-- State when no chat is available (Pending/Rejected/No Contractor) -->
+                <div class="card border-0 shadow-sm rounded-4 h-100 bg-light text-center d-flex align-items-center justify-content-center p-5">
+                    <div class="opacity-50">
+                        <i class="fas fa-comments-slash fa-4x mb-3 text-muted"></i>
+                        <h5 class="fw-bold text-muted">Chat Unavailable</h5>
+                        <p class="small text-muted mb-0" style="max-width: 300px;">
+                            Chat functionality will be enabled once a contractor is assigned and the project is approved.
+                        </p>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Right Column: Budget & Actions -->
+            <div class="col-lg-5">
+                
+                <!-- Budget Analysis Card -->
+                <div class="card border-0 shadow-sm rounded-4 mb-4">
+                    <div class="card-header bg-white border-0 py-4 px-4 pb-0 d-flex justify-content-between align-items-center">
+                        <h5 class="fw-bold text-dark mb-0">Budget Analysis</h5>
+                        {% if is_within_budget %}
+                            <span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3">Within Budget</span>
+                        {% else %}
+                            <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill px-3">Exceeds Budget</span>
+                        {% endif %}
+                    </div>
+                    <div class="card-body p-4">
+                        
+                        <div class="mb-4 text-center">
+                             {% if is_within_budget %}
+                                <div class="icon-lg bg-success-soft text-success rounded-circle mx-auto mb-3 pulsed">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <h4 class="fw-bold text-success mb-1">Excellent!</h4>
+                                <p class="text-muted small">Your project estimate fits perfectly within your budget.</p>
+                            {% else %}
+                                <div class="icon-lg bg-danger-soft text-danger rounded-circle mx-auto mb-3 pulsed-danger">
+                                    <i class="fas fa-exclamation"></i>
+                                </div>
+                                <h4 class="fw-bold text-danger mb-1">Over Budget</h4>
+                                <p class="text-muted small">The estimate is higher than your maximum budget by <span class="fw-bold text-danger">₹{{ budget_difference|floatformat:0 }}</span>.</p>
+                            {% endif %}
+                        </div>
+
+                        <div class="p-3 bg-light rounded-3 border">
+                            <div class="row text-center">
+                                <div class="col-6 border-end">
+                                    <small class="text-muted d-block fs-xs fw-bold text-uppercase">Min Budget</small>
+                                    <span class="text-dark fw-bold">₹{{ req.budget_min|floatformat:0 }}</span>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted d-block fs-xs fw-bold text-uppercase">Max Budget</small>
+                                    <span class="text-dark fw-bold">₹{{ req.budget_max|floatformat:0 }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Call to Action / Info -->
+                <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden">
+                    <div class="card-body p-4">
+                        <h6 class="fw-bold text-dark mb-3">Project Details</h6>
+                        <ul class="list-unstyled mb-0 small">
+                            <li class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Plot Size</span>
+                                <span class="fw-bold">{{ req.plot_size }}</span>
+                            </li>
+                            <li class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Floors</span>
+                                <span class="fw-bold">{{ req.number_of_floors }}</span>
+                            </li>
+                            <li class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Rooms</span>
+                                <span class="fw-bold">{{ req.number_of_rooms }}</span>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span class="text-muted">Finish Quality</span>
+                                <span class="fw-bold">{{ req.finish_quality }}</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Styling Utilities */
+    .bg-gradient-premium { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); }
+    
+    .hero-card { transition: transform 0.3s ease; }
+    .hero-card:hover { transform: translateY(-5px); }
+
+    .icon-sm { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; }
+    .icon-lg { width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+    .icon-box { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
+
+    /* Colors */
+    .bg-indigo-soft { background-color: rgba(102, 16, 242, 0.1); }
+    .text-indigo { color: #6610f2; }
+    .bg-cyan-soft { background-color: rgba(13, 202, 240, 0.1); }
+    .text-cyan { color: #0dcaf0; }
+    .bg-orange-soft { background-color: rgba(253, 126, 20, 0.1); }
+    .text-orange { color: #fd7e14; }
+    .bg-teal-soft { background-color: rgba(32, 201, 151, 0.1); }
+    .text-teal { color: #20c997; }
+    .bg-success-soft { background-color: rgba(25, 135, 84, 0.1); }
+    .bg-danger-soft { background-color: rgba(220, 53, 69, 0.1); }
+
+    .fs-xs { font-size: 0.75rem !important; }
+    .fw-black { font-weight: 900; }
+    .letter-spacing-1 { letter-spacing: 1px; }
+    .backdrop-blur { backdrop-filter: blur(10px); }
+
+    .custom-table th { font-weight: 600; letter-spacing: 0.5px; }
+    .custom-table td { border-bottom: 1px solid #f8f9fa; padding-top: 1rem; padding-bottom: 1rem; }
+    .custom-table tr:last-child td { border-bottom: 0; }
+
+    .btn-icon { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+    .btn-icon:hover { background-color: white; transform: scale(1.1); }
+    
+    .hover-lift { transition: transform 0.2s; }
+    .hover-lift:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important; }
+
+    .pulsed { animation: pulse-green 2s infinite; }
+    .pulsed-danger { animation: pulse-red 2s infinite; }
+
+    @keyframes pulse-green {
+        0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(25, 135, 84, 0.7); }
+        70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(25, 135, 84, 0); }
+        100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(25, 135, 84, 0); }
+    }
+    @keyframes pulse-red {
+        0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7); }
+        70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); }
+        100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+    }
+
+    /* Chat Styles */
+    .avatar-sm { width: 40px; height: 40px; font-size: 1.2rem; }
+    .avatar-xs { width: 28px; height: 28px; font-size: 0.75rem; }
+    .rounded-message-user { border-radius: 15px 15px 2px 15px; }
+    .rounded-message-other { border-radius: 15px 15px 15px 2px; }
+    .shrink-0 { flex-shrink: 0; }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var container = document.getElementById("chat-container");
+        if (container) {
+            container.scrollTop = container.scrollHeight;
+        }
+    });
+</script>
+{% endblock %}

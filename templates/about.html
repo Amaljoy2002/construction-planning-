@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}About Us | ConstX{% endblock %}
+{% block body_class %}about-page{% endblock %}
+
+{% block content %}
+<section class="tmp-about-area tmp-section-gap">
+    <div class="container">
+        <div class="section-inner">
+            <div class="row align-items-center">
+                <div class="col-xl-7">
+                    <div class="about-image-area mr--50">
+                        <img class="image-one" src="{% static 'assets/images/about/01.webp' %}" alt="solar solution">
+                        <img class="image-two" src="{% static 'assets/images/about/02.webp' %}" alt="solar solution">
+                        <div class="floating-area images-left-right-float" data-parallax='{"x": -30, "y": 0}'>
+                            <div class="image">
+                                <img src="{% static 'assets/images/about/03.webp' %}" alt="solar solution">
+                            </div>
+                        </div>
+                        <div class="about-card" data-parallax='{"x": 0, "y": -50}'>
+                            <div class="card-top">
+                                <h3 class="title animated fadeIn"><span class="counter animated">25</span>+</h3>
+                                <p class="desc">Years of experience</p>
+                            </div>
+                            <div class="card-bottom">
+                                <h4 class="title">Mark Henry</h4>
+                                <p class="designation">CEO, OF ConstX</p>
+                                <p class="signature">Mark Henry</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-5">
+                    <div class="about-one-wrapper">
+                        <div class="section-title-area">
+                            <p class="pre-title" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">About Our Company</p>
+                            <h2 class="Section-title tmp-title-split" data-sal="slide-up" data-sal-duration="800" data-sal-delay="300">
+                                Committed to Quality Construction
+                            </h2>
+                            <p class="desc" data-sal="slide-up" data-sal-duration="800" data-sal-delay="500">
+                                At ConstX, we are dedicated to building a future that is not only robust but also sustainable. 
+                                Our team of experts works tirelessly to deliver projects that exceed expectations.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

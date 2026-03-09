@@ -1,0 +1,248 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Manage Requirements | Admin Dashboard{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block content %}
+<section class="tmp-dashboard-area tmp-section-gap">
+    <div class="container-fluid px-5">
+        
+        <!-- Header & Breadcrumbs -->
+        <div class="row mb-5">
+            <div class="col-lg-12">
+                <div class="d-flex align-items-center justify-content-between bg-white p-4 rounded-3 shadow-sm">
+                    <div>
+                        <h2 class="fw-bold mb-1">Project Requirements Management</h2>
+                        <p class="text-muted mb-0">Review, approve, and assign contractors to project requests.</p>
+                    </div>
+                    <div class="filter-buttons d-flex gap-2">
+                        <a href="?status=ALL" class="btn btn-outline-secondary {% if current_status == 'ALL' %}active{% endif %}">All</a>
+                        <a href="?status=PENDING" class="btn btn-outline-warning {% if current_status == 'PENDING' %}active{% endif %}">Pending</a>
+                        <a href="?status=APPROVED" class="btn btn-outline-success {% if current_status == 'APPROVED' %}active{% endif %}">Approved</a>
+                        <a href="?status=REJECTED" class="btn btn-outline-danger {% if current_status == 'REJECTED' %}active{% endif %}">Rejected</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="bg-white rounded-3 shadow-sm overflow-hidden">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="ps-4">Date</th>
+                                    <th>Customer</th>
+                                    <th>Location</th>
+                                    <th>Details</th>
+                                    <th>Estimated Cost</th>
+                                    <th>Status</th>
+                                    <th class="text-end pe-4">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for req in requirements %}
+                                <tr>
+                                    <td class="ps-4">
+                                        <div class="d-flex flex-column">
+                                            <span class="fw-bold">{{ req.created_at|date:"M d, Y" }}</span>
+                                            <small class="text-muted">{{ req.created_at|time:"H:i" }}</small>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar-sm bg-primary-100 text-primary rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px;">
+                                                <i class="fas fa-user small"></i>
+                                            </div>
+                                            <div>
+                                                <span class="d-block fw-bold text-dark">{{ req.customer.get_full_name|default:req.customer.username }}</span>
+                                                <span class="text-muted fs-6">{{ req.customer.email }}</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center text-muted">
+                                            <i class="fas fa-map-marker-alt me-2 text-primary"></i>
+                                            <span>{{ req.location }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div>
+                                            <span class="badge bg-light text-dark border me-1">{{ req.plot_size }}</span>
+                                            <span class="badge bg-light text-dark border me-1">{{ req.number_of_floors }} Floor(s)</span>
+                                            <p class="mb-0 mt-1 text-truncate text-muted" style="max-width: 200px;">{{ req.description }}</p>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex flex-column">
+                                            <span class="fw-bold text-primary">₹{{ req.final_estimated_cost|floatformat:0|default:req.estimated_cost|floatformat:0 }}</span>
+                                            {% if req.ml_predicted_cost %}
+                                                <small class="text-xs text-success bg-success bg-opacity-10 px-2 py-0 rounded-pill mt-1 d-inline-block border border-success border-opacity-25" style="width: fit-content; font-size: 0.65rem;">
+                                                    <i class="fas fa-robot me-1"></i> AI Enhanced
+                                                </small>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                    <td>
+                                        {% if req.status == 'PENDING' %}
+                                            <span class="badge bg-warning text-dark"><i class="fas fa-clock me-1"></i> Pending</span>
+                                        {% elif req.status == 'APPROVED' %}
+                                            <span class="badge bg-success"><i class="fas fa-check-circle me-1"></i> Approved</span>
+                                            {% if req.assigned_contractor %}
+                                                <small class="d-block text-muted mt-1">Contractor: {{ req.assigned_contractor.username }}</small>
+                                            {% endif %}
+                                        {% elif req.status == 'REJECTED' %}
+                                            <span class="badge bg-danger"><i class="fas fa-times-circle me-1"></i> Rejected</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        {% if req.status == 'PENDING' %}
+                                            <div class="btn-group">
+                                                <button type="button" class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#approveModal{{ req.id }}">
+                                                    Approve
+                                                </button>
+                                                <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#rejectModal{{ req.id }}">
+                                                    Reject
+                                                </button>
+                                            </div>
+                                        {% else %}
+                                            <span class="text-muted small">Processed</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+
+                                <!-- Approve Modal -->
+                                <div class="modal fade" id="approveModal{{ req.id }}" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+                                    <div class="modal-dialog modal-lg modal-dialog-centered">
+                                        <div class="modal-content border-0 shadow-lg">
+                                            <form action="{% url 'approve_requirement' req.id %}" method="POST">
+                                                {% csrf_token %}
+                                                <div class="modal-header border-bottom-0 pt-4 px-4">
+                                                    <h4 class="modal-title fw-bolder text-dark">Approve Requirement & Assign Contractor</h4>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body px-4 py-3">
+                                                    <p class="text-muted mb-4 small">Assigning a contractor will mark this requirement as approved and notify both the client and the contractor.</p>
+                                                    
+                                                    <div class="mb-4">
+                                                        <label class="form-label fw-bold text-dark fs-5 mb-2">Select Contractor</label>
+                                                        <select class="form-select form-select-lg" name="contractor" required style="border-radius: 8px; border: 2px solid #eee;">
+                                                            <option value="" selected disabled>Choose an active contractor...</option>
+                                                            {% for contractor in contractors %}
+                                                                <option value="{{ contractor.id }}">{{ contractor.username }} ({{ contractor.contractor_profile.company_name|default:"General Contractor" }})</option>
+                                                            {% endfor %}
+                                                        </select>
+                                                    </div>
+
+                                                    <div class="mb-4">
+                                                        <label class="form-label fw-bold text-dark fs-5 mb-2">Admin Remarks</label>
+                                                        <textarea class="form-control" name="admin_remarks" rows="4" placeholder="Provide any specific instructions or notes for this project..." style="border-radius: 8px; border: 2px solid #eee;"></textarea>
+                                                    </div>
+
+                                                    <div class="info-box d-flex align-items-center p-3 rounded-3 mb-2" style="background-color: #f0f7ff; color: #007bff; border: 1px solid #d0e7ff;">
+                                                        <i class="fas fa-info-circle fs-4 me-3"></i>
+                                                        <span class="small fw-medium">The selected contractor will be granted full access to the project details and documents.</span>
+                                                    </div>
+                                                </div>
+                                                <div class="modal-footer border-top-0 pb-4 px-4 gap-2">
+                                                    <button type="button" class="btn btn-light px-4 py-2 fw-bold text-muted" data-bs-dismiss="modal" style="border-radius: 8px;">Cancel</button>
+                                                    <button type="submit" class="btn btn-success px-5 py-2 fw-bold shadow-sm" style="border-radius: 8px; background-color: #28a745; border-color: #28a745;">Confirm Approval</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Reject Modal -->
+                                <div class="modal fade" id="rejectModal{{ req.id }}" tabindex="-1" aria-hidden="true">
+                                    <div class="modal-dialog modal-dialog-centered">
+                                        <div class="modal-content border-0 shadow-lg">
+                                            <form action="{% url 'reject_requirement' req.id %}" method="POST">
+                                                {% csrf_token %}
+                                                <div class="modal-header border-bottom-0 pt-4 px-4">
+                                                    <h4 class="modal-title fw-bolder text-danger">Reject Requirement</h4>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body px-4 py-3">
+                                                    <p class="text-muted mb-4">Are you sure you want to reject this project request? This action cannot be undone.</p>
+                                                    <div class="mb-3">
+                                                        <label class="form-label fw-bold text-dark mb-2">Reason for Rejection</label>
+                                                        <textarea class="form-control" name="admin_remarks" rows="4" placeholder="Briefly explain why this requirement was rejected..." required style="border-radius: 8px; border: 2px solid #eee;"></textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="modal-footer border-top-0 pb-4 px-4 gap-2">
+                                                    <button type="button" class="btn btn-light px-4 py-2 fw-bold text-muted" data-bs-dismiss="modal" style="border-radius: 8px;">Cancel</button>
+                                                    <button type="submit" class="btn btn-danger px-5 py-2 fw-bold shadow-sm" style="border-radius: 8px;">Confirm Rejection</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {% empty %}
+                                <tr>
+                                    <td colspan="7" class="text-center py-5">
+                                        <div class="text-muted opacity-25 mb-3">
+                                            <i class="fas fa-inbox fa-4x"></i>
+                                        </div>
+                                        <h5 class="text-muted">No requirements found for this filter.</h5>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<style>
+    /* Premium Modal Styling */
+    .modal-backdrop.show {
+        backdrop-filter: blur(8px);
+        background-color: rgba(0, 0, 0, 0.4);
+    }
+    
+    .modal-content {
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    .form-select:focus, .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.1);
+    }
+
+    .avatar-sm { font-size: 0.9rem; }
+    .bg-light { background-color: #f8f9fa !important; }
+    .table-hover tbody tr:hover { background-color: rgba(0,123,255,0.02); }
+    
+    .table thead th {
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 700;
+    }
+    
+    .table tbody td {
+        font-size: 1.05rem;
+    }
+
+    .badge {
+        font-size: 0.85rem;
+        padding: 0.5em 0.8em;
+    }
+    
+    .btn-light {
+        background: #f1f3f5;
+        border: none;
+    }
+    .btn-light:hover {
+        background: #e9ecef;
+    }
+</style>
+{% endblock %}

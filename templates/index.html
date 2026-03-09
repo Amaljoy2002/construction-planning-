@@ -1,0 +1,695 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}ConstX | Construction Building & Renovation HTML Template{% endblock %}
+{% block body_class %}home-one{% endblock %}
+
+{% block content %}
+    <!-- Banner Area Start -->
+    <section class="tmp-banner-main-area">
+        <div class="tmp-section-gap ptb_sm-20 tmp-banner-one bg_image">
+            <div class="banner-shape-area">
+                <img src="{% static 'assets/images/banner/shape/01.webp' %}" alt="banner-shape" class="shape shape-1">
+            </div>
+            <div class="container-3">
+                <div class="banner-hero-image">
+                    <img src="{% static 'assets/images/banner/01.webp' %}" width="855" alt="">
+                </div>
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="banner-one-wrapper pb--80 pt--20">
+                            <div class="b_one-pre" style="transition-delay: .0s;" data-sal="slide-up" data-sal-duration="800" data-sal-delay="000">
+                                <span class="tmp-new-badge-icon">🏆</span>
+                                Best Construction Service For you
+                            </div>
+                            <h1 class="title-banner" style="transition-delay: .3s;" data-sal="slide-up" data-sal-duration="800" data-sal-delay="300">
+                                Constructing A Better Tomorrow With Us
+                            </h1>
+                            <p class="desc" data-sal="slide-up" data-sal-duration="800" data-sal-delay="500">We build durable structures techniques.
+                                Our team delivers efficient, safe, and sustainable solutions for every project.</p>
+                            <div class="button-area-banner" style="transition-delay: .7s;" data-sal="slide-up" data-sal-duration="800" data-sal-delay="700">
+                                <a href="contact.html" class="tmp-btn btn-primary hover-icon-reverse">
+                                    <span class="icon-reverse-wrapper">
+                                        <span class="btn-text">Get Started</span>
+                                    <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
+                                    <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
+                                    </span>
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Banner Area End -->
+
+    <!-- Counter Area Start -->
+    <div class="tmp-counter-area">
+        <div class="counter-inner">
+            <div class="content">
+                <h2 class="title"><span class="counter"><span class="odometer" data-count="25">00</span></span>+</h2>
+                <p>Years of Experiance</p>
+            </div>
+            <div class="content">
+                <h2 class="title"><span class="counter"><span class="odometer" data-count="7">00</span></span>K+</h2>
+                <p>Successfull Projects</p>
+            </div>
+            <div class="content">
+                <h2 class="title"><span class="counter"><span class="odometer" data-count="15">00</span></span>K</h2>
+                <p>Happy Customers</p>
+            </div>
+            <div class="content">
+                <h2 class="title"><span class="counter"><span class="odometer" data-count="5">00</span></span>K+</h2>
+                <p>Projects Running</p>
+            </div>
+        </div>
+    </div>
+    <!-- Counter Area End -->
+
+    <!-- About Area Start -->
+    <section class="tmp-about-area tmp-section-gap">
+        <div class="container">
+            <div class="section-inner">
+                <div class="row align-items-center">
+                    <div class="col-xl-7">
+                        <div class="about-image-area mr--50">
+                            <img class="image-one" src="{% static 'assets/images/about/01.webp' %}" alt="solar solution">
+                            <img class="image-two" src="{% static 'assets/images/about/02.webp' %}" alt="solar solution">
+                            <div class="floating-area images-left-right-float" data-parallax='{"x": -30, "y": 0}'>
+                                <div class="image">
+                                    <img src="{% static 'assets/images/about/03.webp' %}" alt="solar solution">
+                                </div>
+                            </div>
+                            <div class="about-card" data-parallax='{"x": 0, "y": -50}'>
+                                <div class="card-top">
+                                    <h3 class="title animated fadeIn"><span class="counter animated">25</span>+</h3>
+                                    <p class="desc">Years of experiance</p>
+                                </div>
+                                <div class="card-bottom">
+                                    <h4 class="title">Mark Henry</h4>
+                                    <p class="designation">CEO, OF ConstX</p>
+                                    <p class="signature">Mark Henry</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-5">
+                        <div class="about-one-wrapper">
+                            <div class="section-title-area">
+                                <p class="pre-title" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">About Our
+                                    Company</p>
+                                <h2 class="Section-title tmp-title-split" data-sal="slide-up" data-sal-duration="800" data-sal-delay="300">
+                                    Committed to Quality Construction
+                                </h2>
+                            </div>
+                            <div class="tmp-tab-one-start">
+                                <ul class="nav nav-tabs" id="myTab" role="tablist" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-tab-pane" type="button" role="tab" aria-controls="home-tab-pane" aria-selected="true">Our Philosophy</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-tab-pane" type="button" role="tab" aria-controls="profile-tab-pane" aria-selected="false">Our Mission</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact-tab-pane" type="button" role="tab" aria-controls="contact-tab-pane" aria-selected="false">Our Vission</button>
+                                    </li>
+                                </ul>
+                                <div class="tab-content mt_sm--30" id="myTabContent">
+                                    <!-- ingle content tab -->
+                                    <div class="tab-pane fade show active" id="home-tab-pane" role="tabpanel" aria-labelledby="home-tab" tabindex="0">
+                                        <div class="single-tab-content-one" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">
+                                            <p class="desc">
+                                                Highlight the positive environmental impacts of switching to solar energy, such as
+                                                reducing carbon emissions and reliance on fossil fuels.
+                                            </p>
+                                            <div class="tab-area-content">
+                                                <div class="left-jr">
+                                                    <div class="image">
+                                                        <img src="{% static 'assets/images/about/06.webp' %}" width="185" alt="">
+                                                    </div>
+                                                </div>
+                                                <div class="right-jr">
+                                                    <div class="single">
+                                                        <div class="icon">
+                                                            <i class="far fa-check"></i>
+                                                        </div>
+                                                        <span>The Philosophy of Solar </span>
+                                                    </div>
+                                                    <div class="single">
+                                                        <div class="icon">
+                                                            <i class="far fa-check"></i>
+                                                        </div>
+                                                        <span>Sunlight to Sustainability</span>
+                                                    </div>
+                                                    <div class="single">
+                                                        <div class="icon">
+                                                            <i class="far fa-check"></i>
+                                                        </div>
+                                                        <span>Environmental Stewards</span>
+                                                    </div>
+                                                    <div class="single">
+                                                        <div class="icon">
+                                                            <i class="far fa-check"></i>
+                                                        </div>
+                                                        <span>Balancing Innovation</span>
+                                                    </div>
+                                                    <div class="single">
+                                                        <div class="icon">
+                                                            <i class="far fa-check"></i>
+                                                        </div>
+                                                        <span>Philosophy of Solar Pow </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- ingle content tab end -->
+                                    <!-- ingle content tab -->
+                                    <div class="tab-pane fade" id="profile-tab-pane" role="tabpanel" aria-labelledby="profile-tab" tabindex="0">
+                                        <div class="single-tab-content-one" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">
+                                            <p class="desc">
+                                                Highlight the positive environmental impacts of switching to solar energy, such as
+                                                reducing carbon emissions and reliance on fossil fuels.
+                                            </p>
+                                            <div class="tab-area-content">
+                                                <div class="right-jr">
+                                                    <div class="single">
+                                                        <div class="icon">
+                                                            <i class="far fa-check"></i>
+                                                        </div>
+                                                        <span>The Philosophy of Solar </span>
+                                                    </div>
+                                                    <div class="single">
+                                                        <div class="icon">
+                                                            <i class="far fa-check"></i>
+                                                        </div>
+                                                        <span>Sunlight to Sustainability</span>
+                                                    </div>
+                                                    <div class="single">
+                                                        <div class="icon">
+                                                            <i class="far fa-check"></i>
+                                                        </div>
+                                                        <span>Environmental Stewards</span>
+                                                    </div>
+                                                    <div class="single">
+                                                        <div class="icon">
+                                                            <i class="far fa-check"></i>
+                                                        </div>
+                                                        <span>Balancing Innovation</span>
+                                                    </div>
+                                                    <div class="single">
+                                                        <div class="icon">
+                                                            <i class="far fa-check"></i>
+                                                        </div>
+                                                        <span>Philosophy of Solar Pow </span>
+                                                    </div>
+                                                </div>
+                                                <div class="left-jr">
+                                                    <div class="image">
+                                                        <img src="{% static 'assets/images/about/06.webp' %}" width="185" alt="">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- ingle content tab end -->
+                                    <!-- ingle content tab -->
+                                    <div class="tab-pane fade" id="contact-tab-pane" role="tabpanel" aria-labelledby="contact-tab" tabindex="0">
+                                        <div class="single-tab-content-one" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">
+                                            <p class="desc">
+                                                Highlight the positive environmental impacts of switching to solar energy, such as
+                                                reducing carbon emissions and reliance on fossil fuels.
+                                            </p>
+                                            <div class="tab-area-content">
+                                                <div class="left-jr">
+                                                    <div class="image">
+                                                        <img src="{% static 'assets/images/about/06.webp' %}" width="185" alt="">
+                                                    </div>
+                                                </div>
+                                                <div class="right-jr">
+                                                    <div class="single">
+                                                        <div class="icon">
+                                                            <i class="far fa-check"></i>
+                                                        </div>
+                                                        <span>The Philosophy of Solar </span>
+                                                    </div>
+                                                    <div class="single">
+                                                        <div class="icon">
+                                                            <i class="far fa-check"></i>
+                                                        </div>
+                                                        <span>Sunlight to Sustainability</span>
+                                                    </div>
+                                                    <div class="single">
+                                                        <div class="icon">
+                                                            <i class="far fa-check"></i>
+                                                        </div>
+                                                        <span>Environmental Stewards</span>
+                                                    </div>
+                                                    <div class="single">
+                                                        <div class="icon">
+                                                            <i class="far fa-check"></i>
+                                                        </div>
+                                                        <span>Balancing Innovation</span>
+                                                    </div>
+                                                    <div class="single">
+                                                        <div class="icon">
+                                                            <i class="far fa-check"></i>
+                                                        </div>
+                                                        <span>Philosophy of Solar Pow </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="about-btn-area mt--40 mt_md--30 mt_sm--30" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">
+                                <a href="about.html" class="tmp-btn btn-primary hover-icon-reverse" data-sal="slide-up" data-sal-duration="800" data-sal-delay="300">
+                                    <span class="icon-reverse-wrapper">
+                            <span class="btn-text">Explore More</span>
+                                    <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
+                                    <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- About Area End -->
+
+    <!-- Service Area Start -->
+    <section class="tmp-service-area tmp-section-gap">
+        <div class="container-2">
+            <div class="section-inner">
+                <div class="row">
+                    <div class="col-xl-4">
+                        <div class="service-one-wrapper">
+                            <div class="section-title-area">
+                                <p class="pre-title" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">Our Services
+                                </p>
+                                <h2 class="Section-title tmp-title-split" data-sal="slide-up" data-sal-duration="800" data-sal-delay="300">
+                                    Comprehensive Construction Services
+                                </h2>
+                                <p class="desc mb--0" data-sal="slide-up" data-sal-duration="800" data-sal-delay="500">We provide end-to-end construction solutions, including planning, execution, and post-project support to ensure long-lasting quality.</p>
+                                <div class="service-btn-area mt--30" data-sal="slide-up" data-sal-duration="800" data-sal-delay="600">
+                                    <a href="service.html" class="tmp-btn btn-primary hover-icon-reverse" data-sal="slide-up" data-sal-duration="800" data-sal-delay="300">
+                                        <span class="icon-reverse-wrapper">
+                                <span class="btn-text">View All</span>
+                                        <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
+                                        <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-8">
+                        <div class="service-wrapper-area">
+                            <div class="row g-5">
+                                <div class="col-lg-4 col-md-6" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">
+                                    <div class="service-wrapper">
+                                        <div class="icon">
+                                            <img src="{% static 'assets/images/service/icon/01.svg' %}" alt="">
+                                        </div>
+                                        <h3 class="heading-title"><a href="service-details.html">Architectural Design</a></h3>
+                                        <p class="desc">We craft functional and aesthetic designs to match client visions and project needs.</p>
+                                        <div class="service-btn-area">
+                                            <a href="service-details.html" class="service-btn text-btn btn-arrow hover-moving-primary">Know More <i
+                                        class="fal fa-arrow-right"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-md-6" data-sal="slide-up" data-sal-duration="800" data-sal-delay="300">
+                                    <div class="service-wrapper">
+                                        <div class="icon">
+                                            <img src="{% static 'assets/images/service/icon/02.svg' %}" alt="">
+                                        </div>
+                                        <h3 class="heading-title"><a href="service-details.html">Project Management</a></h3>
+                                        <p class="desc">We manage timelines, resources, and quality to ensure projects are delivered efficiently.</p>
+                                        <div class="service-btn-area">
+                                            <a href="service-details.html" class="service-btn text-btn btn-arrow hover-moving-primary">Know More <i
+                                        class="fal fa-arrow-right"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-md-6" data-sal="slide-up" data-sal-duration="800" data-sal-delay="500">
+                                    <div class="service-wrapper">
+                                        <div class="icon">
+                                            <img src="{% static 'assets/images/service/icon/03.svg' %}" alt="">
+                                        </div>
+                                        <h3 class="heading-title"><a href="service-details.html">Structural Engineering</a></h3>
+                                        <p class="desc">Our engineers ensure that every structure is safe, durable, and compliant with regulations.</p>
+                                        <div class="service-btn-area">
+                                            <a href="service-details.html" class="service-btn text-btn btn-arrow hover-moving-primary">Know More <i
+                                        class="fal fa-arrow-right"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-md-6" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">
+                                    <div class="service-wrapper">
+                                        <div class="icon">
+                                            <img src="{% static 'assets/images/service/icon/04.svg' %}" alt="">
+                                        </div>
+                                        <h3 class="heading-title"><a href="service-details.html">Construction Supervision</a></h3>
+                                        <p class="desc">We monitor on-site progress to ensure work meets design specifications and safety standards.</p>
+                                        <div class="service-btn-area">
+                                            <a href="service-details.html" class="service-btn text-btn btn-arrow hover-moving-primary">Know More <i
+                                        class="fal fa-arrow-right"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-md-6" data-sal="slide-up" data-sal-duration="800" data-sal-delay="300">
+                                    <div class="service-wrapper">
+                                        <div class="icon">
+                                            <img src="{% static 'assets/images/service/icon/05.svg' %}" alt="">
+                                        </div>
+                                        <h3 class="heading-title"><a href="service-details.html">Permits & Compliance</a></h3>
+                                        <p class="desc">We handle all regulatory approvals, ensuring your project meets local laws and codes.</p>
+                                        <div class="service-btn-area">
+                                            <a href="service-details.html" class="service-btn text-btn btn-arrow hover-moving-primary">Know More <i
+                                        class="fal fa-arrow-right"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-md-6" data-sal="slide-up" data-sal-duration="800" data-sal-delay="500">
+                                    <div class="service-wrapper">
+                                        <div class="icon">
+                                            <img src="{% static 'assets/images/service/icon/06.svg' %}" alt="">
+                                        </div>
+                                        <h3 class="heading-title"><a href="service-details.html">Post-Construction Support</a></h3>
+                                        <p class="desc">After project completion, we provide maintenance guidance and support for longevity.</p>
+                                        <div class="service-btn-area">
+                                            <a href="service-details.html" class="service-btn text-btn btn-arrow hover-moving-primary">Know More <i
+                                        class="fal fa-arrow-right"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- Service Area End -->
+
+    <!-- Working Process Area Start -->
+    <section class="tmp-working-process-area tmp-section-gap">
+        <div class="container">
+            <div class="section-title-area">
+                <p class="pre-title" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">Our Working Process</p>
+                <h2 class="section-title tmp-title-split" data-sal="slide-up" data-sal-duration="800" data-sal-delay="300">
+                    Our Work Process
+                </h2>
+            </div>
+            <div class="section-inner">
+                <div class="row">
+                    <div class="col-xl-5 content">
+                        <div class="working-process-wrapper-area">
+                            <div class="row g-5">
+                                <div class="col-md-6" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">
+                                    <div class="working-process-wrapper">
+                                        <span class="number">01</span>
+                                        <div class="icon">
+                                            <img src="{% static 'assets/images/working-process/icon/01.svg' %}" alt="">
+                                        </div>
+                                        <h3 class="heading-title">Project Consultation</h3>
+                                        <p class="desc">Discuss client requirements, assess site conditions, and provide initial construction guidance.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6" data-sal="slide-up" data-sal-duration="800" data-sal-delay="300">
+                                    <div class="working-process-wrapper">
+                                        <span class="number">02</span>
+                                        <div class="icon">
+                                            <img src="{% static 'assets/images/working-process/icon/02.svg' %}" alt="">
+                                        </div>
+                                        <h3 class="heading-title">Design & Approval</h3>
+                                        <p class="desc">Our architects and engineers prepare detailed plans and obtain necessary permits for the project.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">
+                                    <div class="working-process-wrapper">
+                                        <span class="number">03</span>
+                                        <div class="icon">
+                                            <img src="{% static 'assets/images/working-process/icon/03.svg' %}" alt="">
+                                        </div>
+                                        <h3 class="heading-title">Construction & Execution</h3>
+                                        <p class="desc">We carry out all construction activities with precision, ensuring quality, safety, and timely delivery.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6" data-sal="slide-up" data-sal-duration="800" data-sal-delay="300">
+                                    <div class="working-process-wrapper">
+                                        <span class="number">04</span>
+                                        <div class="icon">
+                                            <img src="{% static 'assets/images/working-process/icon/04.svg' %}" alt="">
+                                        </div>
+                                        <h3 class="heading-title">Post-Construction</h3>
+                                        <p class="desc">We provide ongoing maintenance, inspection, and support to ensure the structure’s safety.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-7 order-change-lg image">
+                        <div class="working-process-image">
+                            <img src="{% static 'assets/images/working-process/01.webp' %}" width="649" alt="">
+                            <img src="{% static 'assets/images/working-process/02.webp' %}" width="482" alt="" class="floating-img" data-parallax='{"x": 0, "y": 60}'>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- Working Process Area End -->
+
+    <!-- Project Area Start -->
+    <section class="tmp-project-area bg-project tmp-section-gap">
+        <div class="section-title-area">
+            <p class="pre-title" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">Our Recent Works</p>
+            <h2 class="section-title text-center tmp-title-split" data-sal="slide-up" data-sal-duration="800" data-sal-delay="300">
+                Our Recently Completed <br> Projects
+            </h2>
+        </div>
+        <div class="section-inner">
+            <div class="project-slider-area">
+                <div class="swiper tmp-slider-active-project-2 slider-fluid-relative">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="project-wrapper">
+                                <div class="image-area">
+                                    <a href="portfolio-details.html">
+                                        <img src="{% static 'assets/images/project/01.webp' %}" alt="">
+                                    </a>
+                                </div>
+                                <div class="content-area">
+                                    <p class="tag">Residential</p>
+                                    <h3 class="title"><a href="portfolio-details.html">Modern Residential Construction</a></h3>
+                                    <a href="service-details.html" class="service-btn text-btn btn-arrow hover-moving-primary">
+                                        Know More <i class="fal fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="project-wrapper">
+                                <div class="image-area">
+                                    <a href="portfolio-details.html">
+                                        <img src="{% static 'assets/images/project/02.webp' %}" alt="">
+                                    </a>
+                                </div>
+                                <div class="content-area">
+                                    <p class="tag">Commercial</p>
+                                    <h3 class="title"><a href="portfolio-details.html">High-Rise Office Buildings</a></h3>
+                                    <a href="service-details.html" class="service-btn text-btn btn-arrow hover-moving-primary">
+                                        Know More <i class="fal fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="project-wrapper">
+                                <div class="image-area">
+                                    <a href="portfolio-details.html">
+                                        <img src="{% static 'assets/images/project/03.webp' %}" alt="">
+                                    </a>
+                                </div>
+                                <div class="content-area">
+                                    <p class="tag">Industrial</p>
+                                    <h3 class="title"><a href="portfolio-details.html">Warehouse & Factory Projects</a></h3>
+                                    <a href="service-details.html" class="service-btn text-btn btn-arrow hover-moving-primary">
+                                        Know More <i class="fal fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="project-wrapper">
+                                <div class="image-area">
+                                    <a href="portfolio-details.html">
+                                        <img src="{% static 'assets/images/project/01.webp' %}" alt="">
+                                    </a>
+                                </div>
+                                <div class="content-area">
+                                    <p class="tag">Residential</p>
+                                    <h3 class="title"><a href="portfolio-details.html">Luxury Villa Constructions</a></h3>
+                                    <a href="service-details.html" class="service-btn text-btn btn-arrow hover-moving-primary">
+                                        Know More <i class="fal fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="project-wrapper">
+                                <div class="image-area">
+                                    <a href="portfolio-details.html">
+                                        <img src="{% static 'assets/images/project/02.webp' %}" alt="">
+                                    </a>
+                                </div>
+                                <div class="content-area">
+                                    <p class="tag">Commercial</p>
+                                    <h3 class="title"><a href="portfolio-details.html">Retail Mall Construction</a></h3>
+                                    <a href="service-details.html" class="service-btn text-btn btn-arrow hover-moving-primary">
+                                        Know More <i class="fal fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="project-wrapper">
+                                <div class="image-area">
+                                    <a href="portfolio-details.html">
+                                        <img src="{% static 'assets/images/project/03.webp' %}" alt="">
+                                    </a>
+                                </div>
+                                <div class="content-area">
+                                    <p class="tag">Industrial</p>
+                                    <h3 class="title"><a href="portfolio-details.html">Factory Renovation Projects</a></h3>
+                                    <a href="service-details.html" class="service-btn text-btn btn-arrow hover-moving-primary">
+                                        Know More <i class="fal fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slider-button">
+                        <div class="swiper-btn swiper-button-prev">
+                            <div class="custom-overfolow-btn">
+                                <i class="invers-icon fal fa-arrow-left"></i>
+                                <i class="invers-icon-top fal fa-arrow-left"></i>
+                            </div>
+                        </div>
+                        <div class="swiper-btn swiper-button-next">
+                            <div class="custom-overfolow-btn">
+                                <i class="invers-icon fal fa-arrow-right"></i>
+                                <i class="invers-icon-top fal fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="tmp-faq-area tmp-section-gapTop">
+            <div class="container-3">
+                <div class="section-inner">
+                    <div class="row align-items-center">
+                        <div class="col-lg-5">
+                            <div class="faq-content-area">
+                                <div class="section-title-area">
+                                    <p class="pre-title" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">Contact With
+                                        Author</p>
+                                    <h2 class="section-title tmp-title-split" data-sal="slide-up" data-sal-duration="800" data-sal-delay="300">
+                                        Have Any Question? <br> Ready To Help!
+                                    </h2>
+                                </div>
+                                <div class="accordion-one" id="accordionExample">
+                                    <div class="accordion-item" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">
+                                        <h2 class="accordion-header" id="headingOne">
+                                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                                What are the benefits of hiring a contractor?
+                                            </button>
+                                        </h2>
+                                        <div id="collapseOne" class="accordion-collapse collapse show" role="region" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                                            <div class="accordion-body">
+                                                <p class="desc">A professional contractor ensures quality workmanship, adheres to safety standards,
+                                                    manages schedules and budgets, and handles permits and inspections — reducing delays and extra costs.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="accordion-item" data-sal="slide-up" data-sal-duration="800" data-sal-delay="300">
+                                        <h2 class="accordion-header" id="headingTwo">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                                How long does a typical construction project take?
+                                            </button>
+                                        </h2>
+                                        <div id="collapseTwo" class="accordion-collapse collapse" role="region" aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
+                                            <div class="accordion-body">
+                                                <p class="desc">Timelines vary by scope — small renovations often take weeks, residential builds take
+                                                    months, and large commercial projects can take a year or more. We provide a project schedule after assessment.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="accordion-item" data-sal="slide-up" data-sal-duration="800" data-sal-delay="500">
+                                        <h2 class="accordion-header" id="headingThree">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                                Do I need permits for construction work?
+                                            </button>
+                                        </h2>
+                                        <div id="collapseThree" class="accordion-collapse collapse" role="region" aria-labelledby="headingThree" data-bs-parent="#accordionExample">
+                                            <div class="accordion-body">
+                                                <p class="desc">Most construction requires local building permits and inspections to meet codes. Our team
+                                                    can handle permit applications and ensure all work complies with regulations.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="col-lg-6 offset-1 mt_sm--30 mt_md--30" data-sal="slide-left" data-sal-duration="800" data-sal-delay="100">
+                            <div class="tmp-form-area">
+                                <h3 class="form-title">GET IN TOUCH NOW!</h3>
+                                <form action="#">
+                                    <div class="single-wrapper name">
+                                        <input type="text" name="name" placeholder="Your Name" required>
+                                        <i class="far fa-user"></i>
+                                    </div>
+                                    <div class="single-wrapper email">
+                                        <input type="email" name="email" placeholder="Your Email" required>
+                                        <i class="fal fa-envelope"></i>
+                                    </div>
+                                    <div class="single-wrapper message">
+                                        <textarea name="message" placeholder="Your Message" required></textarea>
+                                        <i class="fal fa-comment-alt"></i>
+                                    </div>
+                                    <div class="single-wrapper mb--15">
+                                        <button class="tmp-btn btn-primary hover-icon-reverse w-100">
+                                            <span class="icon-reverse-wrapper">
+                            <span class="btn-text">Send Your Message</span>
+                                            <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
+                                            <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
+                                            </span>
+                                        </button>
+                                    </div>
+                                    <p class="desc">I understand that my data will be hold securely <br> in accordance with the privacy
+                        policy.</p>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Project Area End -->
+{% endblock %}

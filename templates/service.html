@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Services | ConstX{% endblock %}
+{% block body_class %}service-page{% endblock %}
+
+{% block content %}
+<section class="tmp-service-area tmp-section-gap">
+    <div class="container-2">
+        <div class="section-inner">
+            <div class="row">
+                <div class="col-xl-4">
+                    <div class="service-one-wrapper">
+                        <div class="section-title-area">
+                            <p class="pre-title" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">Our Services</p>
+                            <h2 class="Section-title tmp-title-split" data-sal="slide-up" data-sal-duration="800" data-sal-delay="300">
+                                Comprehensive Construction Services
+                            </h2>
+                            <p class="desc mb--0" data-sal="slide-up" data-sal-duration="800" data-sal-delay="500">We provide end-to-end construction solutions, including planning, execution, and post-project support to ensure long-lasting quality.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-8">
+                    <div class="service-wrapper-area">
+                        <div class="row g-5">
+                            <div class="col-lg-4 col-md-6" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">
+                                <div class="service-wrapper">
+                                    <div class="icon">
+                                        <img src="{% static 'assets/images/service/icon/01.svg' %}" alt="">
+                                    </div>
+                                    <h3 class="heading-title"><a href="#">Architectural Design</a></h3>
+                                    <p class="desc">We craft functional and aesthetic designs to match client visions and project needs.</p>
+                                </div>
+                            </div>
+                            <!-- Add more service blocks here as needed -->
+                             <div class="col-lg-4 col-md-6" data-sal="slide-up" data-sal-duration="800" data-sal-delay="300">
+                                <div class="service-wrapper">
+                                    <div class="icon">
+                                        <img src="{% static 'assets/images/service/icon/02.svg' %}" alt="">
+                                    </div>
+                                    <h3 class="heading-title"><a href="#">Project Management</a></h3>
+                                    <p class="desc">We manage timelines, resources, and quality to ensure projects are delivered efficiently.</p>
+                                </div>
+                            </div>
+                             <div class="col-lg-4 col-md-6" data-sal="slide-up" data-sal-duration="800" data-sal-delay="500">
+                                <div class="service-wrapper">
+                                    <div class="icon">
+                                        <img src="{% static 'assets/images/service/icon/03.svg' %}" alt="">
+                                    </div>
+                                    <h3 class="heading-title"><a href="#">Structural Engineering</a></h3>
+                                    <p class="desc">Our engineers ensure that every structure is safe, durable, and compliant with regulations.</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">
+                                <div class="service-wrapper">
+                                    <div class="icon">
+                                        <img src="{% static 'assets/images/service/icon/04.svg' %}" alt="">
+                                    </div>
+                                    <h3 class="heading-title"><a href="#">Construction Supervision</a></h3>
+                                    <p class="desc">We monitor on-site progress to ensure work meets design specifications and safety standards.</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6" data-sal="slide-up" data-sal-duration="800" data-sal-delay="300">
+                                <div class="service-wrapper">
+                                    <div class="icon">
+                                        <img src="{% static 'assets/images/service/icon/05.svg' %}" alt="">
+                                    </div>
+                                    <h3 class="heading-title"><a href="#">Permits & Compliance</a></h3>
+                                    <p class="desc">We handle all regulatory approvals, ensuring your project meets local laws and codes.</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6" data-sal="slide-up" data-sal-duration="800" data-sal-delay="500">
+                                <div class="service-wrapper">
+                                    <div class="icon">
+                                        <img src="{% static 'assets/images/service/icon/06.svg' %}" alt="">
+                                    </div>
+                                    <h3 class="heading-title"><a href="#">Post-Construction Support</a></h3>
+                                    <p class="desc">After project completion, we provide maintenance guidance and support for longevity.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

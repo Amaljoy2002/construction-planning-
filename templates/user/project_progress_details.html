@@ -1,0 +1,240 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Project Progress Tracker | ConstX{% endblock %}
+{% block body_class %}dashboard-page bg-light{% endblock %}
+
+{% block content %}
+<section class="tmp-dashboard-area pt--60 pb--80">
+    <div class="container">
+        
+        <!-- Header Section -->
+        <div class="row align-items-center mb-5">
+            <div class="col-lg-8">
+                <div class="d-flex align-items-center mb-2">
+                    <a href="{% url 'my_requirements' %}" class="btn btn-icon btn-white border shadow-sm rounded-circle me-3 text-muted">
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                    <div>
+                        <h2 class="fw-bolder text-dark mb-0">{{ project.location }}</h2>
+                        <div class="d-flex align-items-center mt-2">
+                            <span class="badge bg-success-soft text-success fw-bold px-3 py-1 rounded-pill fs-xs me-3">Active Project</span>
+                            <span class="text-muted fs-sm"><i class="fas fa-user-tie me-1"></i> Contractor: <span class="fw-bold text-dark">{{ project.assigned_contractor.contractor_profile.company_name|default:project.assigned_contractor.username }}</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 text-end">
+                <div class="bg-white p-3 rounded-4 shadow-sm border border-light d-inline-flex align-items-center">
+                    <div class="text-start me-4">
+                        <small class="text-uppercase text-muted fw-bold d-block fs-xs mb-1">Overall Progress</small>
+                        <h3 class="fw-black mb-0 text-dark">{{ current_progress }}%</h3>
+                    </div>
+                    <div style="width: 100px;">
+                        <div class="progress rounded-pill bg-light" style="height: 8px;">
+                            <div class="progress-bar bg-success rounded-pill" role="progressbar" style="width: {{ current_progress }}%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            
+            <!-- Left Column: Progress Timeline -->
+            <div class="col-lg-8">
+                
+                <!-- Progress Updates -->
+                <div class="card border-0 shadow-soft rounded-4 mb-4 overflow-hidden">
+                    <div class="card-header bg-white border-0 py-4 px-4">
+                        <h5 class="fw-bold text-dark mb-0">Project Execution Timeline</h5>
+                        <p class="text-muted small mb-0">Transparent tracking of your dream home construction.</p>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="timeline-area p-4">
+                            {% if progress_updates %}
+                                <div class="timeline list-group list-group-flush">
+                                {% for update in progress_updates %}
+                                    <div class="list-group-item border-0 ps-4 pb-4 position-relative timeline-item">
+                                        <div class="timeline-marker bg-white border border-4 border-primary rounded-circle position-absolute start-0 top-0 mt-3" style="width: 16px; height: 16px; margin-left: -9px; z-index: 2;"></div>
+                                        
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <span class="badge bg-light text-dark border fw-bold rounded-pill px-3">{{ update.progress_percentage }}% Milestone</span>
+                                            <small class="text-muted fw-bold fs-xs text-uppercase">{{ update.created_at|date:"M d, Y • h:i A" }}</small>
+                                        </div>
+                                        
+                                        <div class="bg-light rounded-3 p-3 mb-2">
+                                            <p class="mb-0 text-dark fw-medium">{{ update.update_description }}</p>
+                                        </div>
+
+                                        {% if update.progress_image %}
+                                            <div class="mt-3">
+                                                <a href="{{ update.progress_image.url }}" target="_blank" class="d-inline-block overflow-hidden rounded-3 border" style="max-width: 400px;">
+                                                    <img src="{{ update.progress_image.url }}" class="img-fluid hover-zoom" alt="Progress Photo">
+                                                </a>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                {% endfor %}
+                                </div>
+                            {% else %}
+                                <div class="text-center py-5">
+                                    <div class="icon-box bg-light text-muted rounded-circle mx-auto mb-3" style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fas fa-history fa-2x opacity-50"></i>
+                                    </div>
+                                    <p class="text-muted mb-0">Construction is about to begin. Recent updates will appear here.</p>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Material Consumption Report -->
+                <div class="card border-0 shadow-soft rounded-4 overflow-hidden">
+                    <div class="card-header bg-white border-0 py-4 px-4">
+                        <h5 class="fw-bold text-dark mb-0">Material & Resources Summary</h5>
+                        <p class="text-muted small mb-0">Inventory utilized for your project execution.</p>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0 custom-table">
+                                <thead class="bg-light">
+                                    <tr>
+                                        <th class="ps-4 text-uppercase text-muted fs-xs fw-bold tracking-wide">Resource Name</th>
+                                        <th class="text-uppercase text-muted fs-xs fw-bold tracking-wide">Usage Quantity</th>
+                                        <th class="text-end pe-4 text-uppercase text-muted fs-xs fw-bold tracking-wide">Date Logged</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% if material_usages %}
+                                        {% for usage in material_usages %}
+                                        <tr>
+                                            <td class="ps-4">
+                                                <span class="fw-bold text-dark">{{ usage.material_name }}</span>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-warning-soft text-warning border border-warning-subtle rounded-pill px-3">{{ usage.quantity }} {{ usage.unit }}</span>
+                                            </td>
+                                            <td class="text-end pe-4 text-muted fs-sm fw-medium">
+                                                {{ usage.date_added|date:"M d, Y" }}
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    {% else %}
+                                        <tr>
+                                            <td colspan="3" class="text-center py-5 text-muted">
+                                                <i class="fas fa-boxes mb-2 d-block fa-2x opacity-25"></i>
+                                                Project is in early stages. No materials recorded yet.
+                                            </td>
+                                        </tr>
+                                    {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Project Specifications -->
+            <div class="col-lg-4">
+                
+                <!-- Project Detail Cards -->
+                <div class="card border-0 shadow-soft rounded-4 mb-4">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold text-dark mb-4">Construction Specs</h5>
+                        
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="p-3 bg-light rounded-3 text-center h-100 border border-light transition-all">
+                                    <small class="text-muted text-uppercase fw-bold fs-xs d-block mb-1">Plot Scale</small>
+                                    <span class="fw-bolder text-dark">{{ project.plot_size }}</span>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-3 bg-light rounded-3 text-center h-100 border border-light transition-all">
+                                    <small class="text-muted text-uppercase fw-bold fs-xs d-block mb-1">Total Floors</small>
+                                    <span class="fw-bolder text-dark">{{ project.number_of_floors }}</span>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="p-4 bg-light rounded-4 border border-light">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="text-muted fw-bold small text-uppercase">Material Quality</span>
+                                        <span class="badge bg-white text-dark shadow-sm border px-3 py-1">{{ project.finish_quality }}</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span class="text-muted fw-bold small text-uppercase">Admin Estimate</span>
+                                        <span class="fw-black text-primary fs-5">₹{{ project.final_estimated_cost|floatformat:0|default:project.estimated_cost|floatformat:0 }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Assigned Contractor Info -->
+                <div class="card border-0 shadow-soft rounded-4">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold text-dark mb-4">Authorized Contractor</h5>
+                        <div class="d-flex align-items-center p-3 bg-blue-soft rounded-4 border border-blue-subtle mb-3">
+                            <div class="avatar-md bg-white shadow-sm text-primary rounded-circle d-flex align-items-center justify-content-center me-3 border" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                                <i class="fas fa-hard-hat"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold text-dark mb-0 text-truncate" style="max-width: 180px;">{{ project.assigned_contractor.contractor_profile.company_name|default:"General Contractor" }}</h6>
+                                <span class="badge bg-success-soft text-success fs-xs border border-success-subtle mt-1">Verified Expert</span>
+                            </div>
+                        </div>
+                        <div class="list-group list-group-flush small">
+                            <div class="list-group-item bg-transparent border-0 px-0 d-flex justify-content-between mb-2">
+                                <span class="text-muted">Lead Name</span>
+                                <span class="fw-bold text-dark">{{ project.assigned_contractor.get_full_name|default:project.assigned_contractor.username }}</span>
+                            </div>
+                            <div class="list-group-item bg-transparent border-0 px-0 d-flex justify-content-between mb-2">
+                                <span class="text-muted">License No.</span>
+                                <span class="fw-bold text-dark">{{ project.assigned_contractor.contractor_profile.license_number|default:"N/A" }}</span>
+                            </div>
+                            <div class="list-group-item bg-transparent border-0 px-0">
+                                <span class="text-muted">Contact info available in main dashboard.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<style>
+    :root {
+        --primary-soft: rgba(13, 110, 253, 0.1);
+        --success-soft: rgba(25, 135, 84, 0.1);
+        --warning-soft: rgba(255, 193, 7, 0.1);
+        --blue-soft: rgba(13, 110, 253, 0.05);
+    }
+    .bg-success-soft { background-color: var(--success-soft) !important; }
+    .bg-primary-soft { background-color: var(--primary-soft) !important; }
+    .bg-warning-soft { background-color: var(--warning-soft) !important; }
+    .bg-blue-soft { background-color: var(--blue-soft) !important; }
+
+    .shadow-soft { box-shadow: 0 10px 40px rgba(0,0,0,0.03) !important; }
+    
+    .fs-xs { font-size: 0.75rem !important; }
+    .fs-sm { font-size: 0.875rem !important; }
+    .tracking-wide { letter-spacing: 0.05em; }
+    
+    .timeline { border-left: 2px solid #e9ecef; margin-left: 10px; }
+    .timeline-item { margin-left: 20px; }
+    .timeline-item:last-child { border-left: 0 !important; }
+    
+    .custom-table th { border-bottom-width: 1px !important; padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    .custom-table td { padding-top: 1.25rem; padding-bottom: 1.25rem; border-color: #f8f9fa; }
+    
+    .btn-icon { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+    .hover-zoom { transition: transform 0.5s ease; cursor: zoom-in; }
+    .hover-zoom:hover { transform: scale(1.02); }
+
+    .fw-black { font-weight: 900; }
+</style>
+{% endblock %}

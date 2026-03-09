@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}User Dashboard | ConstX{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block content %}
+<section class="tmp-dashboard-area pt--60 pb--80">
+    <div class="container">
+        
+        <!-- Premium Welcome Section -->
+        <div class="row mb-5">
+            <div class="col-lg-12">
+                <div class="welcome-box bg-white p-5 rounded-4 shadow-soft d-flex justify-content-between align-items-center border-start border-5 border-primary">
+                    <div>
+                        <h2 class="mb-2 fw-black text-dark">Welcome back, <span class="text-primary">{{ user.first_name|default:user.username }}</span>!</h2>
+                        <p class="mb-0 text-muted fs-5 fw-medium">Monitor your construction journey and manage requirements in real-time.</p>
+                    </div>
+                    <div class="d-none d-md-block text-primary opacity-10">
+                        <i class="fas fa-home-user fa-5x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Grid -->
+        <div class="row g-4 mb-5">
+            <div class="col-lg-4 col-md-6">
+                <div class="card border-0 shadow-soft rounded-4 h-100 transition-all hover-lift">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="stats-icon bg-primary-soft text-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 54px; height: 54px;">
+                                <i class="fas fa-clipboard-list fa-lg"></i>
+                            </div>
+                            <h6 class="text-muted mb-0 fw-bold text-uppercase tracking-wider fs-xs">Total Requests</h6>
+                        </div>
+                        <h2 class="fw-black mb-1 text-dark">{{ total_requirements }}</h2>
+                        <p class="text-muted small mb-0 fw-medium">Requirements submitted so far</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card border-0 shadow-soft rounded-4 h-100 transition-all hover-lift">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="stats-icon bg-success-soft text-success rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 54px; height: 54px;">
+                                <i class="fas fa-hammer fa-lg"></i>
+                            </div>
+                            <h6 class="text-muted mb-0 fw-bold text-uppercase tracking-wider fs-xs">Active Projects</h6>
+                        </div>
+                        <h2 class="fw-black mb-1 text-dark">{{ active_projects }}</h2>
+                        <p class="text-muted small mb-0 fw-medium">Construction in progress</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-12">
+                <div class="card border-0 shadow-soft rounded-4 h-100 transition-all hover-lift bg-primary text-white">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="stats-icon bg-white bg-opacity-20 text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 54px; height: 54px;">
+                                <i class="fas fa-coins fa-lg"></i>
+                            </div>
+                            <h6 class="text-white bg-opacity-75 mb-0 fw-bold text-uppercase tracking-wider fs-xs">Portfolio Value</h6>
+                        </div>
+                        <h2 class="fw-black mb-1">₹{{ total_investment|floatformat:0 }}</h2>
+                        <p class="text-white opacity-75 small mb-0 fw-medium">Total estimated project value</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Action Navigation -->
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <a href="{% url 'submit_requirement' %}" class="card border-0 shadow-soft rounded-4 h-100 text-decoration-none transition-all hover-lift-lg group">
+                    <div class="card-body p-5 text-center">
+                        <div class="icon-box bg-primary-soft text-primary rounded-circle mx-auto mb-4 transition-all group-hover-bg-primary" style="width: 80px; height: 80px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-file-signature fa-2x"></i>
+                        </div>
+                        <h4 class="fw-bold text-dark mb-2">Submit Requirement</h4>
+                        <p class="text-muted mb-0">Start a new project by defining your needs.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <a href="{% url 'my_requirements' %}" class="card border-0 shadow-soft rounded-4 h-100 text-decoration-none transition-all hover-lift-lg group">
+                    <div class="card-body p-5 text-center">
+                        <div class="icon-box bg-success-soft text-success rounded-circle mx-auto mb-4 transition-all group-hover-bg-success" style="width: 80px; height: 80px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-tasks fa-2x"></i>
+                        </div>
+                        <h4 class="fw-bold text-dark mb-2">My Requirements</h4>
+                        <p class="text-muted mb-0">View status of all your submitted projects.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-soft rounded-4 h-100 opacity-75 grayscale cursor-not-allowed">
+                    <div class="card-body p-5 text-center">
+                        <div class="icon-box bg-secondary-soft text-secondary rounded-circle mx-auto mb-4" style="width: 80px; height: 80px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-comments-dollar fa-2x"></i>
+                        </div>
+                        <h4 class="fw-bold text-dark mb-2">Billing & Invoices</h4>
+                        <p class="text-muted mb-0">Financial tracking coming soon.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<style>
+    :root {
+        --primary-soft: rgba(13, 110, 253, 0.1);
+        --success-soft: rgba(25, 135, 84, 0.1);
+        --secondary-soft: rgba(108, 117, 125, 0.1);
+    }
+    .bg-primary-soft { background-color: var(--primary-soft) !important; }
+    .bg-success-soft { background-color: var(--success-soft) !important; }
+    .bg-secondary-soft { background-color: var(--secondary-soft) !important; }
+
+    .shadow-soft { box-shadow: 0 10px 40px rgba(0,0,0,0.03) !important; }
+    .fw-black { font-weight: 900; }
+    
+    .transition-all { transition: all 0.3s ease; }
+    .hover-lift-lg:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.12) !important; }
+    
+    .group:hover .group-hover-bg-primary { background-color: #0d6efd !important; color: #fff !important; }
+    .group:hover .group-hover-bg-success { background-color: #198754 !important; color: #fff !important; }
+    
+    .grayscale { filter: grayscale(1); }
+    .cursor-not-allowed { cursor: not-allowed; }
+</style>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% load static %}
+<!-- Add Progress Modal -->
+<div class="modal fade" id="addProgressModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 12px;">
+            <div class="modal-header bg-primary text-white py-4">
+                <h5 class="modal-title fw-bold">Update Project Progress</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="POST" action="{% url 'add_progress_update' project.id %}" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="modal-body p-4">
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Current Progress Percentage (%)</label>
+                        <div class="d-flex align-items-center gap-3">
+                            <input type="range" name="progress_percentage" class="form-range" min="0" max="100" value="{{ current_progress }}" oninput="p_val.innerText = this.value + '%'">
+                            <span id="p_val" class="badge bg-primary fs-6">{{ current_progress }}%</span>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Update Description</label>
+                        <textarea name="update_description" class="form-control" rows="4" placeholder="What was completed today?" required></textarea>
+                    </div>
+                    <div class="mb-0">
+                        <label class="form-label fw-bold">Upload Progress Photo (Optional)</label>
+                        <input type="file" name="progress_image" class="form-control" accept="image/*">
+                    </div>
+                </div>
+                <div class="modal-footer p-4 pt-0 border-top-0">
+                    <button type="submit" class="btn btn-primary w-100 fw-bold py-3">Submit Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Add Material Modal -->
+<div class="modal fade" id="addMaterialModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 12px;">
+            <div class="modal-header bg-primary text-white py-4">
+                <h5 class="modal-title fw-bold">Log Material Usage</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="POST" action="{% url 'add_material_usage' project.id %}">
+                {% csrf_token %}
+                <div class="modal-body p-4">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Material Name</label>
+                            <input type="text" name="material_name" class="form-control" placeholder="e.g. Portland Cement, Steel Rods" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-bold">Quantity</label>
+                            <input type="number" step="0.01" name="quantity" class="form-control" placeholder="0.00" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-bold">Unit</label>
+                            <select name="unit" class="form-select" required>
+                                <option value="Bags">Bags</option>
+                                <option value="Kg">Kg</option>
+                                <option value="Liters">Liters</option>
+                                <option value="Units">Units</option>
+                                <option value="Trucks">Trucks</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer p-4 pt-0 border-top-0">
+                    <button type="submit" class="btn btn-primary w-100 fw-bold py-3">Add Entry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Assign Worker Modal -->
+<div class="modal fade" id="assignWorkerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 12px;">
+            <div class="modal-header bg-primary text-white py-4">
+                <h5 class="modal-title fw-bold">Assign Worker to Project</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="worker-list">
+                    {% if my_workers %}
+                        {% for worker in my_workers %}
+                            {% if worker not in assigned_workers %}
+                            <div class="d-flex align-items-center justify-content-between p-3 border rounded-3 mb-2 hover-bg-light">
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                        {{ worker.username|make_list|first|upper }}
+                                    </div>
+                                    <div>
+                                        <span class="fw-bold d-block">{{ worker.get_full_name|default:worker.username }}</span>
+                                        <small class="text-muted">₹{{ worker.worker_wage }}/day</small>
+                                    </div>
+                                </div>
+                                <form method="POST" action="{% url 'assign_worker' project.id %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="worker_id" value="{{ worker.id }}">
+                                    <input type="hidden" name="action" value="assign">
+                                    <button type="submit" class="btn btn-sm btn-primary fw-bold px-3">Assign</button>
+                                </form>
+                            </div>
+                            {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-center py-4">
+                            <p class="text-muted">You haven't created any workers yet.</p>
+                            <a href="{% url 'manage_workers' %}" class="btn btn-sm btn-outline-primary">Create Workers Now</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

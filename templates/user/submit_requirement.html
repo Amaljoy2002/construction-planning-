@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Submit Project Requirement | ConstX{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block content %}
+<section class="tmp-dashboard-area tmp-section-gap">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="card shadow border-0 rounded-4">
+                    <div class="card-header bg-primary text-white p-5 rounded-top-4">
+                        <h2 class="mb-2 text-white display-6 fw-bold"><i class="fas fa-file-contract me-3"></i>Submit Project Requirement</h2>
+                        <p class="mb-0 fs-5 opacity-80">Tell us about your dream project, and get an instant <strong>AI-Predicted</strong> cost estimation.</p>
+                    </div>
+                    <div class="card-body p-5">
+                        <form method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            
+                            <!-- Project Location & Dimensions -->
+                            <h4 class="text-primary mb-4 border-bottom pb-3 mt-2 fw-bold">Location & Dimensions</h4>
+                            <div class="row g-4 mb-5">
+                                <div class="col-md-6">
+                                    <label for="location" class="form-label fw-bold fs-5">Project Location</label>
+                                    <input type="text" class="form-control form-control-lg" id="location" name="location" placeholder="e.g. Whitefield, Bangalore" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="plot_size" class="form-label fw-bold fs-5">Plot Size (Dimensions)</label>
+                                    <input type="text" class="form-control form-control-lg" id="plot_size" name="plot_size" placeholder="e.g. 30x40" required>
+                                    <small class="text-muted fs-6">Enter as Width x Length (e.g. 30x40)</small>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="number_of_floors" class="form-label fw-bold fs-5">Number of Floors</label>
+                                    <input type="number" class="form-control form-control-lg" id="number_of_floors" name="number_of_floors" min="1" value="1" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="number_of_rooms" class="form-label fw-bold fs-5">Total Rooms</label>
+                                    <input type="number" class="form-control form-control-lg" id="number_of_rooms" name="number_of_rooms" min="1" required>
+                                </div>
+                            </div>
+
+                            <!-- Budget & Quality -->
+                            <h4 class="text-primary mb-4 border-bottom pb-3 fw-bold">Budget & Preferences</h4>
+                            <div class="row g-4 mb-5">
+                                <div class="col-md-6">
+                                    <label for="budget_min" class="form-label fw-bold fs-5">Min Budget (₹)</label>
+                                    <input type="number" class="form-control form-control-lg" id="budget_min" name="budget_min" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="budget_max" class="form-label fw-bold fs-5">Max Budget (₹)</label>
+                                    <input type="number" class="form-control form-control-lg" id="budget_max" name="budget_max" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="finish_quality" class="form-label fw-bold fs-5">Finish Quality</label>
+                                    <select class="form-select form-select-lg" id="finish_quality" name="finish_quality">
+                                        <option value="Basic">Basic (Economy)</option>
+                                        <option value="Standard" selected>Standard (Mid-range)</option>
+                                        <option value="Premium">Premium (High-end)</option>
+                                        <option value="Luxury">Luxury (Top-tier)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="site_conditions" class="form-label fw-bold fs-5">Site Conditions</label>
+                                    <select class="form-select form-select-lg" id="site_conditions" name="site_conditions">
+                                        <option value="Flat" selected>Flat / Level</option>
+                                        <option value="Sloped">Sloped / Uneven</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Aesthetics -->
+                            <h4 class="text-primary mb-4 border-bottom pb-3 fw-bold">Design & Style</h4>
+                            <div class="row g-4 mb-5">
+                                <div class="col-md-6">
+                                    <label for="design_style" class="form-label fw-bold fs-5">Design Style</label>
+                                    <select class="form-select form-select-lg" id="design_style" name="design_style">
+                                        <option value="Modern">Modern</option>
+                                        <option value="Traditional">Traditional</option>
+                                        <option value="Contemporary">Contemporary</option>
+                                        <option value="Minimalist">Minimalist</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="material_preference" class="form-label fw-bold fs-5">Material Preference <span class="fw-normal text-muted fs-6">(Optional)</span></label>
+                                    <input type="text" class="form-control form-control-lg" id="material_preference" name="material_preference" placeholder="e.g. Eco-friendly, brick, concrete">
+                                </div>
+                                <div class="col-12">
+                                    <label for="description" class="form-label fw-bold fs-5">Additional Description</label>
+                                    <textarea class="form-control form-control-lg" id="description" name="description" rows="5" placeholder="Describe your vision, specific requirements, or constraints..."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <label for="image" class="form-label fw-bold fs-5">Upload Reference Image <span class="fw-normal text-muted fs-6">(Optional)</span></label>
+                                    <input type="file" class="form-control form-control-lg" id="image" name="image" accept="image/*">
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-3 d-md-flex justify-content-md-end mt-5">
+                                <a href="{% url 'user_dashboard' %}" class="btn btn-outline-secondary btn-lg px-5 py-3 fs-5">Cancel</a>
+                                <button type="submit" class="btn btn-primary btn-lg px-5 py-3 fs-5 fw-bold shadow-sm">Submit Requirement</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

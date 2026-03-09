@@ -1,0 +1,335 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Manage Objects | {{ design.name }}{% endblock %}
+{% block body_class %}dashboard-page bg-slate-50{% endblock %}
+
+{% block content %}
+<style>
+    /* Custom utility for soft background */
+    .bg-slate-50 { background-color: #f8fafc; }
+    
+    /* Soft shadow matches modern dashboard aesthetic */
+    .shadow-soft { box-shadow: 0 4px 20px rgba(0,0,0,0.05) !important; }
+    
+    /* Card hover effect */
+    .hover-translate-y:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.1) !important; }
+    .transition-base { transition: all 0.2s ease-in-out; }
+    
+    /* Typography */
+    .font-heading { font-weight: 700; letter-spacing: -0.02em; }
+    
+    /* Line clamp */
+    .line-clamp-1 {
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    
+    /* Button tweaks */
+    .btn-icon-text { display: inline-flex; align-items: center; gap: 0.5rem; }
+    .btn-white { background-color: #fff; border: 1px solid #e2e8f0; color: #1e293b; }
+    .btn-white:hover { background-color: #f1f5f9; color: #0f172a; }
+
+    /* Fix breadcrumb separator */
+    .breadcrumb-item + .breadcrumb-item::before {
+        content: "/";
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+</style>
+
+<section class="tmp-dashboard-area pt-5 pb-5">
+    <div class="container-fluid px-lg-5">
+        
+        <!-- Header Section -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-5 gap-3">
+            <div>
+                <nav aria-label="breadcrumb" class="mb-2">
+                    <ol class="breadcrumb m-0 bg-transparent p-0">
+                        <li class="breadcrumb-item"><a href="{% url 'manage_designs' %}" class="text-muted text-decoration-none small fw-bold text-uppercase ls-1">Designs</a></li>
+                        <li class="breadcrumb-item active text-dark small fw-bold text-uppercase ls-1" aria-current="page">{{ design.name }}</li>
+                    </ol>
+                </nav>
+                <div class="d-flex align-items-center gap-3 flex-wrap">
+                    <h2 class="font-heading mb-0 text-dark">{{ design.name }}</h2>
+                    <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-2 fw-bold small">{{ design.room_type }}</span>
+                </div>
+                <p class="text-muted mt-2 mb-0" style="max-width: 600px;">{{ design.description|default:"No description provided." }}</p>
+            </div>
+            
+            <div class="d-flex align-items-center gap-2">
+                <button type="button" class="btn btn-white shadow-sm text-danger btn-icon-text fw-medium py-2 px-3 rounded-3 transition-base" data-bs-toggle="modal" data-bs-target="#deleteDesignModal">
+                    <i class="fas fa-trash-alt"></i> <span class="d-none d-sm-inline">Delete Design</span>
+                </button>
+                <button type="button" class="btn btn-primary shadow-soft btn-icon-text fw-bold py-2 px-4 rounded-3 transition-base" data-bs-toggle="modal" data-bs-target="#addObjectModal">
+                    <i class="fas fa-plus"></i> <span>Add Object</span>
+                </button>
+            </div>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show shadow-sm border-0 mb-4 rounded-3" role="alert">
+                    <i class="fas fa-info-circle me-2"></i> {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Objects Grid -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4">
+            {% for obj in objects %}
+            <div class="col">
+                <div class="card h-100 border-0 shadow-soft rounded-4 overflow-hidden transition-base hover-translate-y bg-white">
+                    <!-- Image Area -->
+                    <div class="position-relative" style="height: 200px;">
+                        {% if obj.image %}
+                            <img src="{{ obj.image.url }}" class="w-100 h-100 object-fit-cover" alt="{{ obj.name }}">
+                        {% else %}
+                            <div class="w-100 h-100 bg-secondary bg-opacity-10 d-flex align-items-center justify-content-center flex-column text-muted">
+                                <i class="fas fa-image fa-3x mb-2 opacity-25"></i>
+                                <span class="small fw-medium opacity-50">No Image</span>
+                            </div>
+                        {% endif %}
+                        
+                        <!-- Floating Actions -->
+                        <div class="position-absolute top-0 end-0 p-2 d-flex gap-2">
+                             <button type="button" class="btn btn-white btn-sm rounded-circle shadow-sm text-primary d-flex align-items-center justify-content-center opacity-75 hover-opacity-100 transition-base" style="width: 32px; height: 32px;" data-bs-toggle="modal" data-bs-target="#editObjectModal{{ obj.id }}" title="Edit Object">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <a href="{% url 'delete_design_object' obj.id %}" class="btn btn-white btn-sm rounded-circle shadow-sm text-danger d-flex align-items-center justify-content-center opacity-75 hover-opacity-100 transition-base" style="width: 32px; height: 32px;" onclick="return confirm('Are you sure?')" title="Remove Object">
+                                <i class="fas fa-trash-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Content Area -->
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="mb-3">
+                            <h5 class="font-heading text-dark mb-1 line-clamp-1">{{ obj.name }}</h5>
+                            <span class="badge bg-light text-muted border fw-normal small">{{ obj.object_type }}</span>
+                        </div>
+
+                        <div class="mt-auto">
+                            <label class="small text-muted fw-bold text-uppercase mb-2 d-block">Select Brand</label>
+                            
+                            {% if obj.brands.exists %}
+                            <div class="d-flex flex-column gap-2 mb-3">
+                                <div class="dropdown w-100">
+                                    <button class="btn btn-light w-100 text-start d-flex justify-content-between align-items-center small py-2 px-3 border-0 rounded-3" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <span class="text-truncate me-2 fw-medium text-dark">
+                                            {% with first_brand=obj.brands.first %}
+                                                {{ first_brand.brand_name }}
+                                            {% endwith %}
+                                        </span>
+                                        <i class="fas fa-chevron-down text-muted small"></i>
+                                    </button>
+                                    <ul class="dropdown-menu w-100 shadow border-0 rounded-3 p-1">
+                                        {% for brand in obj.brands.all %}
+                                        <li>
+                                            <div class="dropdown-item d-flex justify-content-between align-items-center rounded-2 py-2 px-3">
+                                                <span class="text-dark small fw-medium">{{ brand.brand_name }} {% if brand.model_name %}<span class="text-muted">({{ brand.model_name }})</span>{% endif %}</span>
+                                                <span class="badge bg-success text-white rounded-pill">₹{{ brand.pricing.price_value|default:"0.00" }}</span>
+                                            </div>
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center bg-light p-2 rounded-3">
+                                <small class="text-muted fw-bold ps-1">Start Price:</small>
+                                <span class="fw-bold text-dark">₹{{ obj.brands.first.pricing.price_value|default:"0.00" }}</span>
+                            </div>
+                            {% else %}
+                                <div class="text-center py-3 bg-light rounded-3 mb-2">
+                                    <small class="text-muted">No brands added</small>
+                                </div>
+                            {% endif %}
+                            
+                             <button class="btn btn-outline-primary btn-sm w-100 mt-3 rounded-pill fw-bold border-2" data-bs-toggle="modal" data-bs-target="#manageBrandsModal{{ obj.id }}">
+                                <i class="fas fa-tags me-1"></i> Manage Brands
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit Object Modal -->
+            <div class="modal fade" id="editObjectModal{{ obj.id }}" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content border-0 shadow-lg rounded-4">
+                        <div class="modal-header border-bottom px-4 pt-4 pb-3">
+                            <h5 class="modal-title font-heading fw-bold">Edit Object</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body p-4">
+                            <form action="{% url 'edit_design_object' obj.id %}" method="POST" enctype="multipart/form-data">
+                                {% csrf_token %}
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small text-muted text-uppercase">Name</label>
+                                    <input type="text" class="form-control bg-light border-0" name="name" value="{{ obj.name }}" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small text-muted text-uppercase">Type</label>
+                                    <input type="text" class="form-control bg-light border-0" name="object_type" value="{{ obj.object_type }}" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small text-muted text-uppercase">Update Image</label>
+                                    <input type="file" class="form-control bg-light border-0" name="image">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small text-muted text-uppercase">Description</label>
+                                    <textarea class="form-control bg-light border-0" name="description" rows="3">{{ obj.description }}</textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 fw-bold py-2 rounded-3">Update Object</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Brands Modal -->
+            <div class="modal fade" id="manageBrandsModal{{ obj.id }}" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content border-0 shadow-lg rounded-4">
+                        <div class="modal-header border-bottom px-4 pt-4 pb-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <h5 class="modal-title font-heading fw-bold">Manage Brands</h5>
+                                <span class="badge bg-light text-dark fw-normal">{{ obj.name }}</span>
+                            </div>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body p-4">
+                            <!-- Add New Brand Form -->
+                            <form action="{% url 'add_object_brand' obj.id %}" method="POST" class="mb-4">
+                                {% csrf_token %}
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <input type="text" class="form-control bg-light border-0" name="brand_name" placeholder="Brand Name" required>
+                                    </div>
+                                    <div class="col-4">
+                                        <input type="text" class="form-control bg-light border-0" name="model_name" placeholder="Model (Opt)">
+                                    </div>
+                                    <div class="col-2">
+                                        <button class="btn btn-primary fw-bold w-100" type="submit">Add</button>
+                                    </div>
+                                </div>
+                                <small class="text-muted ms-1 mt-1 d-block" style="font-size: 0.75rem;">Prices are set by admins.</small>
+                            </form>
+
+                            <!-- List of Brands -->
+                            <h6 class="fw-bold small text-muted text-uppercase mb-3">Existing Brands</h6>
+                            <div class="d-flex flex-column gap-2">
+                                {% for brand in obj.brands.all %}
+                                <div class="d-flex align-items-center justify-content-between p-3 bg-light rounded-3 border border-light">
+                                    <div>
+                                        <div class="fw-bold text-dark small">{{ brand.brand_name }} <span class="text-muted fw-normal">({{ brand.model_name|default:"-" }})</span></div>
+                                        <div class="text-success small fw-bold">₹{{ brand.pricing.price_value|default:"0.00" }}</div>
+                                    </div>
+                                    <a href="{% url 'delete_object_brand' brand.id %}" class="btn btn-sm btn-white text-danger border shadow-sm rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;" onclick="return confirm('Remove this brand?')">
+                                        <i class="fas fa-trash-alt fa-xs"></i>
+                                    </a>
+                                </div>
+                                {% empty %}
+                                <div class="text-center py-4 bg-light rounded-3 border border-dashed">
+                                    <small class="text-muted">No brands added yet.</small>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% empty %}
+            <div class="col-12">
+                <div class="d-flex flex-column align-items-center justify-content-center py-5 bg-white rounded-4 shadow-sm border border-dashed" style="min-height: 400px;">
+                    <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center mb-4" style="width: 90px; height: 90px;">
+                        <i class="fas fa-couch fa-3x"></i>
+                    </div>
+                    <h4 class="font-heading text-dark mb-2">No Objects Yet</h4>
+                    <!-- <p class="text-muted mb-4 text-center text-wrap" style="max-width: 450px;">This design template is currently empty. Start adding furniture, fixtures, or appliances to build your design portfolio.</p>
+                    <button type="button" class="btn btn-primary px-5 py-3 fw-bold rounded-pill shadow-soft transition-base hover-translate-y" data-bs-toggle="modal" data-bs-target="#addObjectModal">
+                        <i class="fas fa-plus me-2"></i> Add First Object
+                    </button> -->
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+<!-- Add Object Modal -->
+<div class="modal fade" id="addObjectModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header border-bottom px-4 pt-4 pb-3">
+                <h5 class="modal-title font-heading fw-bold">Add New Object</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form action="{% url 'add_design_object' design.id %}" method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small text-dark opacity-75 text-uppercase">Object Name</label>
+                            <input type="text" class="form-control bg-light border-0 py-3 px-3 rounded-3" name="name" placeholder="e.g. Wash Basin" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small text-dark opacity-75 text-uppercase">Type</label>
+                            <input type="text" class="form-control bg-light border-0 py-3 px-3 rounded-3" name="object_type" placeholder="e.g. Sanitary Ware" required>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small text-dark opacity-75 text-uppercase">Initial Brand</label>
+                            <input type="text" class="form-control bg-light border-0 py-3 px-3 rounded-3" name="company_name" placeholder="e.g. Cera" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small text-dark opacity-75 text-uppercase">Default Model (Optional)</label>
+                            <input type="text" class="form-control bg-light border-0 py-3 px-3 rounded-3" name="model_name" placeholder="e.g. A-123">
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-bold small text-dark opacity-75 text-uppercase">Image</label>
+                            <input type="file" class="form-control bg-light border-0 py-3 px-3 rounded-3" name="image" accept="image/*">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold small text-dark opacity-75 text-uppercase">Description</label>
+                            <textarea class="form-control bg-light border-0 py-3 px-3 rounded-3" name="description" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-end mt-4 pt-2">
+                        <button type="button" class="btn btn-light me-2 fw-bold px-4 rounded-3" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary fw-bold px-5 rounded-3">Create Object</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Design Confirmation Modal -->
+<div class="modal fade" id="deleteDesignModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content border-0 shadow-lg rounded-4 text-center overflow-hidden">
+            <div class="modal-body p-4 pt-5">
+                <div class="mb-3 text-danger bg-danger bg-opacity-10 rounded-circle mx-auto d-flex align-items-center justify-content-center" style="width: 64px; height: 64px;">
+                    <i class="fas fa-exclamation-triangle fa-2x"></i>
+                </div>
+                <h5 class="fw-bold mb-2 text-dark">Delete Design?</h5>
+                <p class="text-muted small mb-4 px-2">This will permanently delete "<strong>{{ design.name }}</strong>" and all its objects. This action cannot be undone.</p>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'delete_design' design.id %}" class="btn btn-danger fw-bold py-2 rounded-3">Delete Permanently</a>
+                    <button type="button" class="btn btn-light fw-bold text-muted py-2 rounded-3" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hover-opacity-100:hover { opacity: 1 !important; }
+</style>
+{% endblock %}

@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Account Settings | ConstX{% endblock %}
+{% block body_class %}dashboard-page bg-light{% endblock %}
+
+{% block content %}
+<section class="tmp-dashboard-area pt--60 pb--80">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                
+                <div class="row g-4">
+                    <!-- Sidebar info -->
+                    <div class="col-lg-4">
+                        <div class="card border-0 shadow-soft rounded-4 overflow-hidden mb-4">
+                            <div class="card-body p-4 text-center">
+                                <div class="avatar-lg bg-primary-soft text-primary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 100px; height: 100px; font-size: 2.5rem;">
+                                    {{ user.username|make_list|first|upper }}
+                                </div>
+                                <h4 class="fw-bold text-dark mb-1">{{ user.get_full_name|default:user.username }}</h4>
+                                <span class="badge bg-light text-muted border rounded-pill px-3 py-1 fw-bold fs-xs">{{ user.get_role_display }}</span>
+                                <hr class="my-4 opacity-50">
+                                <div class="text-start">
+                                    <p class="text-muted small text-uppercase fw-bold mb-3 tracking-wider">Account Information</p>
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="fas fa-envelope text-primary me-3"></i>
+                                        <div class="text-truncate">
+                                            <small class="text-muted d-block">Email Address</small>
+                                            <span class="fw-bold text-dark fs-sm">{{ user.email|default:"Not provided" }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="fas fa-calendar-alt text-primary me-3"></i>
+                                        <div>
+                                            <small class="text-muted d-block">Member Since</small>
+                                            <span class="fw-bold text-dark fs-sm">{{ user.date_joined|date:"M d, Y" }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Form -->
+                    <div class="col-lg-8">
+                        {% if success %}
+                        <div class="alert alert-success border-0 shadow-sm rounded-3 mb-4 d-flex align-items-center p-3 animate__animated animate__fadeIn">
+                            <i class="fas fa-check-circle me-3 fs-4"></i>
+                            <div>
+                                <h6 class="mb-0 fw-bold">Success!</h6>
+                                <p class="mb-0 small">{{ success }}</p>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <div class="card border-0 shadow-soft rounded-4">
+                            <div class="card-header bg-white border-bottom-0 py-4 px-4">
+                                <h5 class="fw-bold text-dark mb-0">Update Personal Details</h5>
+                                <p class="text-muted small mb-0">Changes will be reflected across your account instantly.</p>
+                            </div>
+                            <div class="card-body p-4 pt-0">
+                                <form method="POST">
+                                    {% csrf_token %}
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-bold text-dark small text-uppercase">First Name</label>
+                                            <input type="text" name="first_name" class="form-control" value="{{ user.first_name }}">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-bold text-dark small text-uppercase">Last Name</label>
+                                            <input type="text" name="last_name" class="form-control" value="{{ user.last_name }}">
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label fw-bold text-dark small text-uppercase">Email Address</label>
+                                            <input type="email" name="email" class="form-control" value="{{ user.email }}">
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label fw-bold text-dark small text-uppercase">Phone Number</label>
+                                            <input type="text" name="phone" class="form-control" value="{{ user.phone }}">
+                                        </div>
+
+                                        {% if user.role == 'CONTRACTOR' %}
+                                        <div class="col-12 my-4">
+                                            <hr class="opacity-50">
+                                            <h5 class="fw-bold text-dark mb-1">Company Information</h5>
+                                            <p class="text-muted small">Update your professional identity on the platform.</p>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label fw-bold text-dark small text-uppercase">Company Name</label>
+                                            <input type="text" name="company_name" class="form-control" value="{{ user.contractor_profile.company_name }}">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-bold text-dark small text-uppercase">License Number</label>
+                                            <input type="text" name="license_number" class="form-control" value="{{ user.contractor_profile.license_number }}">
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label fw-bold text-dark small text-uppercase">Office Address</label>
+                                            <textarea name="address" class="form-control" rows="3">{{ user.contractor_profile.address }}</textarea>
+                                        </div>
+                                        {% endif %}
+                                    </div>
+
+                                    <div class="mt-5 text-end">
+                                        <button type="submit" class="btn btn-primary fw-bold px-5 py-3 rounded-pill shadow-sm hover-lift">
+                                            Save Changes <i class="fas fa-save ms-2"></i>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    :root {
+        --primary-soft: rgba(13, 110, 253, 0.1);
+    }
+    .bg-primary-soft { background-color: var(--primary-soft) !important; }
+    .shadow-soft { box-shadow: 0 10px 40px rgba(0,0,0,0.03) !important; }
+    .fs-xs { font-size: 0.75rem !important; }
+    .fs-sm { font-size: 0.875rem !important; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    
+    .form-control {
+        border-radius: 12px;
+        padding: 0.75rem 1rem;
+        border: 1px solid #e9ecef;
+        background-color: #f8f9fa;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+    .form-control:focus {
+        background-color: #fff;
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.05);
+    }
+    
+    .hover-lift { transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .hover-lift:hover { transform: translateY(-3px); }
+</style>
+{% endblock %}

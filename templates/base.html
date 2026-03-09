@@ -1,0 +1,688 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+
+
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A modern and responsive construction website template built for construction, interior design, handyman, plumber, renovation and maintenance businesses. Clean design, fast performance and SEO optimized for professional service websites.">
+    <!-- Place favicon.ico in the root directory -->
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'assets/images/fav.svg' %}">
+    <title>{% block title %}ConstX | Construction Building & Renovation HTML Template{% endblock %}</title>
+
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo:ital,wght@0,100..900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900&amp;display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo:ital,wght@0,100..900&amp;display=swap">
+    </noscript>
+
+    <!-- fontawesome css -->
+    <link rel="preload" href="{% static 'assets/css/plugins/fontawesome.css' %}" as="style" onload="this.rel='stylesheet'">
+    <link rel="preload" href="{% static 'assets/css/plugins/swiper.css' %}" as="style" onload="this.rel='stylesheet'">
+
+    <link rel="preload" href="{% static 'assets/css/plugins/unicons.css' %}" as="style" onload="this.rel='stylesheet'">
+    <link rel="preload" href="{% static 'assets/css/plugins/metismenu.css' %}" as="style" onload="this.rel='stylesheet'">
+    <link rel="preload" href="{% static 'assets/css/plugins/magnific-popup.css' %}" as="style" onload="this.rel='stylesheet'">
+    <link rel="preload" href="{% static 'assets/css/plugins/hover-revel.css' %}" as="style" onload="this.rel='stylesheet'">
+    <link rel="preload" href="{% static 'assets/css/plugins/timepickers.min.css' %}" as="style" onload="this.rel='stylesheet'">
+    <link rel="preload" href="{% static 'assets/css/plugins/odometer.css' %}" as="style" onload="this.rel='stylesheet'">
+    <!-- bootstrap css -->
+    <link rel="preload" href="{% static 'assets/css/vendor/bootstrap.min.css' %}" as="style" onload="this.rel='stylesheet'">
+    <link rel="preload" as="image" href="{% static 'assets/images/banner/01.webp' %}">
+
+
+
+    <!-- main css -->
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+    
+    <style>
+        :root {
+            font-size: 16px; 
+        }
+        body {
+            font-size: 1.1rem; 
+            line-height: 1.6;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        .header-one {
+            top: 0 !important;
+            margin-top: 0 !important;
+        }
+        .small, small {
+            font-size: 0.95rem !important; 
+        }
+        .text-muted {
+            color: #6c757d !important;
+        }
+        /* Dashboard specific header fixes */
+        .dashboard-page .header-one {
+            position: fixed !important;
+            top: 0 !important;
+            width: 100%;
+            background: #ffffff !important;
+            z-index: 10000 !important;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08) !important;
+        }
+        .dashboard-page {
+            padding-top: 100px !important;
+        }
+        /* Ensure modal stays below header but is visible */
+        .dashboard-page .modal-backdrop {
+            z-index: 9998 !important;
+        }
+        .dashboard-page .modal {
+            z-index: 9999 !important;
+            padding-top: 100px !important;
+        }
+    </style>
+</head>
+
+
+
+<body class="{% block body_class %}home-one{% endblock %}">
+
+    <!-- Header Start -->
+    <!-- Preloader removed to prevent flickering -->
+
+    <!-- header srea start -->
+    <header class="header-one header--sticky header-sticky-smooth globalNav noDropdownTransition">
+
+        <!-- header style hear -->
+        <div class="header-main">
+            <div class="container-header">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="header-mid-one-wrapper">
+                            <div class="logo-area">
+                                <a href="{% url 'index' %}">
+                                    <img src="{% static 'assets/images/logo/01.svg' %}" alt="logo">
+                                </a>
+                            </div>
+                            <div class="nav-area">
+                                <ul class="mainmenu">
+                                    {% if user.is_authenticated and user.role == 'ADMIN' %}
+                                    <li class="{% if request.resolver_match.url_name == 'admin_users_list' %}active{% endif %}">
+                                        <a href="{% url 'admin_users_list' %}">Users</a>
+                                    </li>
+
+                                    <li class="{% if request.resolver_match.url_name == 'admin_contractors_list' %}active{% endif %}">
+                                        <a href="{% url 'admin_contractors_list' %}">Contractors</a>
+                                    </li>
+                                    <li class="{% if request.resolver_match.url_name == 'admin_workers_list' %}active{% endif %}">
+                                        <a href="{% url 'admin_workers_list' %}">Workers</a>
+                                    </li>
+                                    <li class="{% if request.resolver_match.url_name == 'admin_manage_requirements' %}active{% endif %}">
+                                        <a href="{% url 'admin_manage_requirements' %}">Manage Requirements</a>
+                                    </li>
+                                    <li class="{% if request.resolver_match.url_name == 'manage_design_pricing' %}active{% endif %}">
+                                        <a href="{% url 'manage_design_pricing' %}">Design Prices</a>
+                                    </li>
+                                    {% elif user.is_authenticated and user.role == 'USER' %}
+                                    <li class="{% if request.resolver_match.url_name == 'submit_requirement' %}active{% endif %}">
+                                        <a href="{% url 'submit_requirement' %}">Submit Requirement</a>
+                                    </li>
+                                    <li class="{% if request.resolver_match.url_name == 'my_requirements' %}active{% endif %}">
+                                        <a href="{% url 'my_requirements' %}">My Requirements</a>
+                                    </li>
+                                    <li class="{% if request.resolver_match.url_name == 'user_design_list' or request.resolver_match.url_name == 'user_design_selection' %}active{% endif %}">
+                                        <a href="{% url 'user_design_list' %}">Design</a>
+                                    </li>
+                                    <li class="{% if request.resolver_match.url_name == 'view_project_progress' or request.resolver_match.url_name == 'track_progress' %}active{% endif %}">
+                                        <a href="{% url 'track_progress' %}">Track Progress</a>
+                                    </li>
+                                    {% elif user.is_authenticated and user.role == 'CONTRACTOR' %}
+                                    <li class="{% if request.resolver_match.url_name == 'manage_execution' %}active{% endif %}">
+                                        <a href="{% url 'manage_execution' %}">Manage Execution</a>
+                                    </li>
+                                    <li class="{% if request.resolver_match.url_name == 'manage_designs' %}active{% endif %}">
+                                        <a href="{% url 'manage_designs' %}">Manage Designs</a>
+                                    </li>
+                                    <li class="{% if request.resolver_match.url_name == 'manage_workers' %}active{% endif %}">
+                                        <a href="{% url 'manage_workers' %}">Manage Workers</a>
+                                    </li>
+                                    <li class="{% if request.resolver_match.url_name == 'worker_monitoring' %}active{% endif %}">
+                                        <a href="{% url 'worker_monitoring' %}">Worker Monitoring</a>
+                                    </li>
+                                    {% elif user.is_authenticated and user.role == 'WORKER' %}
+                                    <li class="{% if request.resolver_match.url_name == 'worker_dashboard' %}active{% endif %}">
+                                        <a href="{% url 'worker_dashboard' %}">Dashboard</a>
+                                    </li>
+                                    <li class="{% if request.resolver_match.url_name == 'worker_assigned_project' %}active{% endif %}">
+                                        <a href="{% url 'worker_assigned_project' %}">Assigned Project</a>
+                                    </li>
+                                    <li class="{% if request.resolver_match.url_name == 'worker_task_update' %}active{% endif %}">
+                                        <a href="{% url 'worker_task_update' %}">Work Update</a>
+                                    </li> 
+                                    {% elif not user.is_authenticated %}
+                                    <li class="{% if request.resolver_match.url_name == 'index' %}active{% endif %}"><a href="{% url 'index' %}">Home</a></li>
+                                    <li class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}"><a href="{% url 'about' %}">About</a></li>
+                                    <li class="{% if request.resolver_match.url_name == 'service' %}active{% endif %}"><a href="{% url 'service' %}">Services</a></li>
+                                    {% endif %}
+                                </ul>
+                            </div>
+                            <div class="header-right">
+
+                                <!-- single map area -->
+                                <div class="single-component">
+                                    <!-- Login and Register buttons -->
+                                    <div class="d-flex align-items-center">
+                                         {% if user.is_authenticated %}
+                                            <div class="dropdown">
+                                                <button class="tmp-btn btn-primary button-flip btn-sm dropdown-toggle d-flex align-items-center" type="button" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="padding-right: 1.5rem;">
+                                                    <div class="bg-white text-primary rounded-circle me-2 d-flex align-items-center justify-content-center" style="width: 24px; height: 24px; font-size: 0.7rem; font-weight: 800;">
+                                                        {{ user.username|make_list|first|upper }}
+                                                    </div>
+                                                    <span data-text="My Account">My Account</span>
+                                                </button>
+                                                <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-3 mt-2" aria-labelledby="profileDropdown" style="min-width: 200px; padding: 10px;">
+                                                    <li class="px-3 py-2 border-bottom mb-2">
+                                                        <p class="text-dark fw-bold mb-0 small">{{ user.get_full_name|default:user.username }}</p>
+                                                        <small class="text-muted text-uppercase fw-bold" style="font-size: 0.6rem;">{{ user.get_role_display }}</small>
+                                                    </li>
+                                                    <li>
+                                                        {% if user.role == 'USER' %}
+                                                            <a class="dropdown-item rounded-2 py-2" href="{% url 'user_dashboard' %}">
+                                                        {% elif user.role == 'CONTRACTOR' %}
+                                                            <a class="dropdown-item rounded-2 py-2" href="{% url 'contractor_dashboard' %}">
+                                                        {% elif user.role == 'ADMIN' %}
+                                                            <a class="dropdown-item rounded-2 py-2" href="{% url 'admin_dashboard' %}">
+                                                        {% else %}
+                                                            <a class="dropdown-item rounded-2 py-2" href="{% url 'worker_dashboard' %}">
+                                                        {% endif %}
+                                                            <i class="fas fa-th-large me-2 text-primary opacity-75"></i> Dashboard
+                                                        </a>
+                                                    </li>
+                                                    {% if user.role != 'ADMIN' %}
+                                                    <li>
+                                                        <a class="dropdown-item rounded-2 py-2" href="{% url 'profile_settings' %}">
+                                                            <i class="fas fa-user-cog me-2 text-primary opacity-75"></i> Profile Settings
+                                                        </a>
+                                                    </li>
+                                                    {% endif %}
+                                                    <li><hr class="dropdown-divider opacity-50"></li>
+                                                    <li>
+                                                        <a class="dropdown-item rounded-2 py-2 text-danger" href="{% url 'logout' %}">
+                                                            <i class="fas fa-sign-out-alt me-2 opacity-75"></i> Sign Out
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                         {% else %}
+                                            <a href="{% url 'login' %}" class="tmp-btn btn-secondary button-flip btn-sm me-2">
+                                                <span data-text="Login">Login</span>
+                                            </a>
+                                            <div class="dropdown">
+                                                <button class="tmp-btn btn-primary button-flip btn-sm dropdown-toggle" type="button" id="registerDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                                    <span data-text="Register">Register</span>
+                                                </button>
+                                                <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-4 mt-3 p-2 animate__animated animate__fadeIn" aria-labelledby="registerDropdown" style="min-width: 280px;">
+                                                    <li><span class="dropdown-header text-uppercase fw-bold text-muted small px-3 py-2 ls-1">Join as</span></li>
+                                                    <li>
+                                                        <a class="dropdown-item rounded-3 px-3 py-3 d-flex align-items-center mb-1 hover-bg-light transition-all" href="{% url 'register' %}?role=USER">
+                                                            <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0" style="width: 42px; height: 42px;">
+                                                                 <i class="fas fa-user"></i>
+                                                            </div>
+                                                            <div>
+                                                                <span class="fw-black d-block text-dark small mb-1">Client/Customer</span>
+                                                                <small class="text-muted d-block" style="font-size: 0.7rem; line-height: 1.2;">Post projects & hire professionals.</small>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <a class="dropdown-item rounded-3 px-3 py-3 d-flex align-items-center hover-bg-light transition-all" href="{% url 'register' %}?role=CONTRACTOR">
+                                                            <div class="icon-box bg-warning bg-opacity-10 text-warning rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0" style="width: 42px; height: 42px;">
+                                                                 <i class="fas fa-hard-hat"></i>
+                                                            </div>
+                                                            <div>
+                                                                <span class="fw-black d-block text-dark small mb-1">Contractor</span>
+                                                                <small class="text-muted d-block" style="font-size: 0.7rem; line-height: 1.2;">Bid on projects & manage teams.</small>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                         {% endif %}
+                                    </div>
+
+                                </div>
+                                <!-- single map area -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- header style hearm end -->
+    </header>
+    <!-- header srea end -->
+
+
+    <!-- Header End -->
+
+    {% block content %}
+    {% endblock %}
+
+
+    <!-- tmp footer area start -->
+    {% if not user.is_authenticated and request.resolver_match.url_name != 'login' and request.resolver_match.url_name != 'register' %}
+    <div class="tmp-footer-area footer-one footer-bg pt--200 mt--120">
+        <div class="container-3">
+            <div class="footer-cta-area cta-one">
+                <div class="cta-image-area">
+                    <img src="{% static 'assets/images/cta/02.webp' %}" width="390" alt="">
+                    <img src="{% static 'assets/images/cta/cta-round2.svg' %}" alt="">
+                    <img src="{% static 'assets/images/cta/solar1.webp' %}" alt="">
+                    <img src="{% static 'assets/images/cta/solar2.webp' %}" alt="">
+                </div>
+                <div class="cta-area-inner">
+                    <h3 class="cta-title">Join the Future of Construction <br> Contact Us Now</h3>
+                    <div class="cta-button-area">
+                        <a href="contact.html" class="tmp-btn btn-primary bg-white button-flip btn-md">
+                            <span data-text="GET A QUOTE">GET A QUOTE</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="shape-area">
+                    <img src="{% static 'assets/images/cta/cta-round.svg' %}" alt="">
+                    <img src="{% static 'assets/images/cta/cta-round.svg' %}" alt="">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12 p-0">
+                    <div class="main-footer-one-area pt--80 pb--60">
+                        <div class="single-footer-inner logo-area">
+                            <div class="body one">
+                                <div class="logo mb--20">
+                                    <a href="{% url 'index' %}">
+                                        <img src="{% static 'assets/images/logo/01-w.svg' %}" alt="">
+                                    </a>
+                                </div>
+                                <p class="desc">
+                                    We’ve delivered quality construction services for over ten years.
+                                </p>
+                                <div class="social-wrapper-one">
+                                    <ul>
+                                        <li>
+                                            <a href="#">
+                                                <i class="fa-brands fa-facebook-f"></i>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#">
+                                                <i class="fa-brands fa-twitter"></i>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#">
+                                                <i class="fa-brands fa-youtube"></i>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#">
+                                                <i class="fa-brands fa-linkedin-in"></i>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="single-footer-inner company">
+                            <div class="body two">
+                                <h4 class="footer-title">
+                                    Company
+                                </h4>
+                                <div class="use-full-link-wrapper">
+                                    <a href="{% url 'about' %}" class="single hover-moving-primary">
+                                        About Us
+                                    </a>
+                                    <a href="{% url 'service' %}" class="single hover-moving-primary">
+                                        Services
+                                    </a>
+                                    <a href="clients.html" class="single hover-moving-primary">
+                                        Our Clients
+                                    </a>
+                                    <a href="gallery.html" class="single hover-moving-primary">
+                                        Gallery
+                                    </a>
+                                    <a href="career.html" class="single hover-moving-primary">
+                                        Apply Career
+                                    </a>
+                                    <a href="contact.html" class="single hover-moving-primary">
+                                        Contact Us
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="single-footer-inner service">
+                            <div class="body three">
+                                <h4 class="footer-title">
+                                    Services
+                                </h4>
+                                <div class="use-full-link-wrapper">
+                                    <a href="service-details.html" class="single hover-moving-primary">
+                                        Site Assessment
+                                    </a>
+                                    <a href="service-details.html" class="single hover-moving-primary">
+                                        System Design
+                                    </a>
+                                    <a href="service-details.html" class="single hover-moving-primary">
+                                        Documentation
+                                    </a>
+                                    <a href="service-details.html" class="single hover-moving-primary">
+                                        Installation
+                                    </a>
+                                    <a href="service-details.html" class="single hover-moving-primary">
+                                        Warranty and Support
+                                    </a>
+                                    <a href="service-details.html" class="single hover-moving-primary">
+                                        Commissioning
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="single-footer-inner contact">
+                            <div class="body four">
+                                <h4 class="footer-title">
+                                    Need Help?
+                                </h4>
+                                <div class="contactus-link-wrapper">
+                                    <div class="single d-block">
+                                        <p class="text">Call US Directly?</p>
+                                        <div class="phone">
+                                            <p>Phone:</p>
+                                            <a href="call-to_254982156213.html" class="number hover-moving-primary">
+                                                +254 (98) 2156 213
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="single d-block">
+                                        <p class="text">For Support?</p>
+                                        <div class="phone">
+                                            <p>Email:</p>
+                                            <a href="mail-to_help%40constx.html" class="number hover-moving-primary">
+                                                help@constx.com
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="single-footer-inner newsletter">
+                            <div class="body five">
+                                <h4 class="footer-title">
+                                    Subscribe Now
+                                </h4>
+                                <div class="newsletter-area">
+                                    <p class="desc mb--20">Subscribe our newsletter to get the latest news and updates!</p>
+                                    <form action="#" class="form">
+                                        <div class="single-input-wrapper">
+                                            <input type="email" name="email" placeholder="Enter your email" required>
+                                            <button type="submit" class="form-btn tmp-btn btn-primary"><i class="fal fa-envelope"></i></button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright-area-one">
+                <div class="row justify-content-between">
+                    <div class="col-md-6">
+                        <div class="wrapper text-start">
+                            <p>© Copyright
+                                <span id="year"></span>
+                                by <a class="hover-moving-primary" target="_blank" href="https://themeforest.net/user/inversweb/portfolio">InversWeb</a>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="copyright-links">
+                            <li>
+                                <a class="hover-moving-primary" href="privacy-policy.html">Privacy policy</a>
+                            </li>
+                            <li>
+                                <a class="hover-moving-primary" href="terms-condition.html">Terms and Condition</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    <!-- tmp footer area end -->
+    <!-- tmp footer area end -->
+
+    <!-- header style two -->
+
+    <!-- side bar for desktop -->
+    <div id="side-bar" class="side-bar">
+        <button class="close-icon-menu" aria-label="close"><i class="far fa-times"></i></button>
+        <!-- inner menu area desktop start -->
+        <div class="inner-main-wrapper-desk d-none d-xl-block">
+            <div class="thumbnail">
+                <img src="{% static 'assets/images/banner/04.webp' %}" alt="elevate">
+            </div>
+            <div class="inner-content">
+                <h4 class="title">We Build Building and Great Constructive Homes.</h4>
+                <p class="disc">
+                    We successfully cope with tasks of varying complexity, provide long-term guarantees and regularly master new technologies.
+                </p>
+                <div class="footer">
+                    <h4 class="title">Got a project in mind?</h4>
+                    <a href="contact.html" class="tmp-btn btn-seconday">Let's talk</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- mobile menu area start -->
+        <div class="mobile-menu d-block d-xl-none">
+            <nav class="nav-main mainmenu-nav mt--30">
+                <ul class="mainmenu" id="mobile-menu-active">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="service.html">Services</a></li>
+                    <li><a href="portfolio.html">Projects</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+
+            </nav>
+
+            <div class="social-share-wrapper-1 mt--40">
+                <span class="short-title">Find With Us</span>
+                <ul class="social-stylle-one justify-content-start mt--10">
+                    <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
+                    <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
+                    <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+                    <li><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                    <li><a href="#"><i class="fa-brands fa-tiktok"></i></a></li>
+                </ul>
+            </div>
+
+
+        </div>
+        <!-- mobile menu area end -->
+    </div>
+
+    <!-- side bar for desktop -->
+    <div id="side-bar2" class="side-bar side-bar2">
+        <!-- inner menu area desktop start -->
+        <div class="inner-main-wrapper-desk style-one-sidebar d-none d-lg-block">
+            <div class="header-area-wrapper">
+                <a href="index.html" class="logo">
+                    <img src="{% static 'assets/images/logo/02.svg' %}" alt="logo">
+                </a>
+                <a href="index.html" class="logo logo-yellow">
+                    <img src="{% static 'assets/images/logo/01.svg' %}" alt="logo">
+                </a>
+                <button class="close-icon-menu" aria-label="close"><i class="far fa-times"></i></button>
+            </div>
+            <div class="header-bottom-qhick-action">
+                <p class="disc">
+                    Constx is a Construction & Renovation company website You can customize all.
+                </p>
+                <div class="info-list-wrapper">
+                    <ul>
+                        <li><a href="#"><i class="fa-solid fa-phone"></i><span class="hover-moving-primary">+66 55 66 88 99</span></a></li>
+                        <li><a href="#"><i class="fa-regular fa-envelope"></i><span class="hover-moving-primary">example@gmail.com</span></a></li>
+                    </ul>
+                    <ul class="mt--20">
+                        <li><a href="#"><i class="fa-solid fa-location-crosshairs"></i><span class="hover-moving-primary">122, New York USA</span></a></li>
+                        <li><a href="#"><i class="fa-regular fa-clock-three"></i>(Mon–Sat: 9:00–6:00)</a></li>
+                    </ul>
+                </div>
+
+                <nav class="side-bar-nav">
+                    <ul class="navbar-nav">
+                        <li>
+                            <a class="hover-moving-primary" href="index.html">Home</a>
+                        </li>
+                        <li>
+                            <a class="hover-moving-primary" href="service.html">Services</a>
+                        </li>
+
+                        <li>
+                            <a class="hover-moving-primary" href="#projects">Our Projects</a>
+                        </li>
+                        <li>
+                            <a class="hover-moving-primary" href="career.html">Career</a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="social-share-wrapper-1">
+                    <span class="short-title">Find With Us</span>
+                    <ul class="social-stylle-one justify-content-start mt--20">
+                        <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
+                        <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
+                        <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+                        <li><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                        <li><a href="#"><i class="fa-brands fa-tiktok"></i></a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="mouse-cursor cursor-outer"></div>
+    <div class="mouse-cursor cursor-inner"></div>
+
+
+    <!-- cart area start -->
+
+
+
+
+    <div id="anywhere-home" class="">
+    </div>
+
+    <!-- pre loader start -->
+    <div id="elevate-load">
+        <div class="loader-wrapper">
+            <div class="lds-ellipsis">
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </div>
+    </div>
+    <!-- pre loader end -->
+
+
+    <!-- open-search -->
+    <div class="offcanvas offcanvas-top offcanvas-search" id="canvasSearch">
+        <button aria-label="action" class="btn-close-search" type="button" data-bs-dismiss="offcanvas" aria-label="Close">
+            <i class="fa-solid fa-xmark-large"></i>
+        </button>
+        <div class="offcanvas-body">
+            <div class="tmp-container w-xl">
+                <div class="wrap-form">
+                    <h4 class="title">
+                        What are you looking for?
+                    </h4>
+                    <form action="#" class="form-search">
+                        <fieldset class="input-search">
+                            <input type="text" name="search" id="search" placeholder="Searching....">
+                        </fieldset>
+                        <div class="btn-submit1">
+                            <button aria-label="action" type="submit" class="tmp-btn btn-primary btn-sm">
+                                <span>
+                                    <span class="btn-double-text" data-text="Search">Search</span>
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div><!-- /.open-search -->
+
+
+
+    <div class="scrollbar-v show-on-scroll"></div>
+    <div class="float-text show-on-scroll">
+        <span><a href="#">Scroll to top</a></span>
+    </div>
+
+
+    <!-- jquery js -->
+    <script src="{% static 'assets/js/plugins/jquery-3.7.1.min.js' %}" defer></script>
+    <!-- jquery ui -->
+
+    <script src="{% static 'assets/js/vendor/jqueryui.js' %}" defer></script>
+
+    <!-- swiper js -->
+    <script src="{% static 'assets/js/plugins/swiper.js' %}" defer></script>
+    <!-- metismenu js -->
+    <script src="{% static 'assets/js/plugins/metismenu.js' %}" defer></script>
+    <!-- waypoint js -->
+    <script src="{% static 'assets/js/vendor/waypoint.js' %}" defer></script>
+    <!-- waw -->
+    <script src="{% static 'assets/js/vendor/waw.js' %}" defer></script>
+    <!-- jquery ui js -->
+
+    <!-- magnifying ui js -->
+    <script src="{% static 'assets/js/plugins/magnific-popup.js' %}" defer></script>
+    <!-- sal animation -->
+    <script src="{% static 'assets/js/vendor/sal.min.js' %}" defer></script>
+    <!-- bootstrap JS -->
+    <script src="{% static 'assets/js/plugins/bootstrap.min.js' %}" defer></script>
+    <!-- contact form js -->
+    <script src="{% static 'assets/js/plugins/contact-form.js' %}" defer></script>
+    <!-- Smooth Scroll js -->
+    <script src="{% static 'assets/js/plugins/smooth-scroll.js' %}" defer></script>
+
+
+    <!-- gsap js -->
+
+
+
+    <script src="{% static 'assets/js/plugins/scroll-paralax.js' %}" defer></script>
+
+    <!-- odometer js -->
+    <script src="{% static 'assets/js/plugins/odometer.js' %}" defer></script>
+    <!-- main js -->
+    <script src="{% static 'assets/js/main.js' %}" defer></script>
+
+    <!-- header style two End -->
+
+
+</body>
+
+
+<!-- Mirrored from html.inversweb.com/constx/index-three.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 10 Feb 2026 11:27:43 GMT -->
+</html>
